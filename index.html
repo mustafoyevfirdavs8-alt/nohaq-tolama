@@ -476,7 +476,7 @@ details[open] summary::after{content:"–"}details p{margin:0;padding:0 20px 18p
 .pk label:hover{border-color:var(--mut)}.pk input{width:20px;height:20px;margin:0;accent-color:var(--red)}
 .pk label:has(input:checked){border-color:var(--red);background:light-dark(#fff5f6,#1c1013)}
 .pk b{font-size:16px}.pk small{grid-column:2/4;color:var(--mut);font-size:13.5px;line-height:1.35}.pk em{font-style:normal;font-weight:800;white-space:nowrap;color:var(--redt)}
-.bc{display:grid;gap:12px}
+.bc{display:grid;gap:12px}.clk{display:grid;gap:8px;margin:18px 0 4px}.clk .btn{width:100%;background:#00A0E3;border-color:#00A0E3;color:#fff;font-size:17px}.clk small{color:var(--mut);text-align:center}.clkor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin-top:6px}.clkor:before,.clkor:after{content:'';flex:1;height:1px;background:var(--ln)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px;border-radius:14px;background:var(--sf)}.sum b{font-size:22px}
 .bcard{position:relative;overflow:hidden;border-radius:18px;padding:20px 20px 18px;color:#fff;background:linear-gradient(135deg,#e01f2d 0%,#8f0d17 55%,#14181d 100%);box-shadow:0 18px 40px -18px rgba(224,31,45,.7);min-height:150px;display:grid;align-content:space-between;gap:14px}
 .bcard::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
@@ -622,6 +622,7 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 <div class="pst" id="pst" hidden></div>
 <h3><b>1</b>Xizmatni tanlang</h3>
 <div class="pk" id="pk" role="radiogroup" aria-label="Xizmat paketi"></div>
+<div class="clk" id="clk" hidden><button class="btn" type="button" id="pclick">⚡ Click orqali to‘lash</button><small>Click ilovasi ochiladi. To‘lov o‘zi tasdiqlanadi — chek yuborish shart emas.</small><div class="clkor"><span>yoki kartaga o‘tkazib, chekni yuboring</span></div></div>
 <h3><b>2</b>Kartaga o‘tkazing</h3>
 <div class="bc"><div class="sum"><span>To‘lanadigan summa</span><b id="psum"></b></div>
 <div class="bcard" id="pcard"><small>Karta raqami</small><div class="cn nt" id="pcn">Yuklanmoqda…</div><div class="co nt" id="pco"></div><button class="cp" type="button" id="pcp"><svg class="ic"><use href="#i-copy"/></svg><span>Nusxalash</span></button></div>
@@ -1614,7 +1615,19 @@ $('#pk').addEventListener('change',e=>{payPkg=e.target.value;paySum();payEvent()
 const curPkg=()=>PKG.find(p=>p.id===payPkg)||PKG[0];
 function paySum(){$('#psum').textContent=curPkg().p}
 function payEvent(){const u=USR();if(!u||sentEv.has(payPkg))return;sentEv.add(payPkg);const p=curPkg();post('/api/event',{type:'pay',...u,pkg:p.t,price:p.p,initData:initData()}).catch(()=>sentEv.delete(p.id))}
-async function loadCfg(){if(cfg)return;try{const r=await fetch(API+'/api/config');cfg=await r.json()}catch(e){cfg=null}
+function applyCfg(){if(!cfg)return;const P=cfg.prices||{};let ch=0;PKG.forEach(p=>{if(P[p.id]){const v=Number(P[p.id]).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' so‘m';if(p.p!==v){p.p=v;ch=1}}});
+if(ch){$('#pk').innerHTML=PKG.map(p=>`<label><input type="radio" name="pk" value="${p.id}"><b>${p.t}</b><em>${p.p}</em><small>${p.d}</small></label>`).join('');const i=$('#pk').querySelector(`input[value="${payPkg}"]`);if(i)i.checked=true;paySum();try{tNode($('#pk'))}catch(e){}}
+$('#clk').hidden=!(cfg.click&&P[payPkg]);}
+$('#pk').addEventListener('change',()=>{if(cfg)$('#clk').hidden=!(cfg.click&&(cfg.prices||{})[payPkg])});
+/* Click: buyurtma yaratib, Click ilovasini ochish va to‘lovni kuzatish */
+let clickPoll=null;
+function openExt(u){try{const w=TW();if(w&&w.openLink){w.openLink(u);return}}catch(e){}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function watchClick(oid,quiet){clearInterval(clickPoll);let n=0;const tick=async()=>{n++;try{const r=await fetch(API+'/api/click/status?oid='+encodeURIComponent(oid));const j=await r.json();if(j.paid){clearInterval(clickPoll);LS.s('nht-click',null);paidLink('mijoz-'+oid+'-'+j.sig);return}}catch(e){}if(n>120)clearInterval(clickPoll)};tick();clickPoll=setInterval(tick,5000);if(!quiet)payMsg('⏳ Click ochildi. To‘lovni tugatib, shu yerga qayting — to‘lov o‘zi tasdiqlanadi.')}
+$('#pclick').addEventListener('click',async()=>{const u=USR();if(!u){regOpen(false,()=>payOpen());return}const b=$('#pclick');b.disabled=true;
+try{const r=await post('/api/click/link',{...u,pkg:payPkg,initData:initData()},20000);LS.s('nht-click',{oid:r.oid,at:Date.now()});openExt(r.url);watchClick(r.oid)}catch(e){payMsg(e.message,1)}finally{b.disabled=false}});
+{const c=LS.g('nht-click');if(c&&c.oid&&Date.now()-c.at<864e5)setTimeout(()=>watchClick(c.oid,1),1500)}
+setTimeout(()=>loadCfg(),900);
+async function loadCfg(){if(cfg){applyCfg();return}try{const r=await fetch(API+'/api/config');cfg=await r.json()}catch(e){cfg=null}applyCfg();
 const c=$('#pcard');if(cfg&&cfg.card){c.classList.remove('none');$('#pcn').textContent=cfg.card.replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1 ');$('#pco').textContent=cfg.cardName||'';$('#pcp').hidden=false}
 else{c.classList.add('none');$('#pcn').textContent=cfg?'Karta raqami tez orada qo‘shiladi. Hozircha to‘lov uchun yuristga yozing.':'Karta ma’lumotini yuklab bo‘lmadi. Internetni tekshirib, oynani qayta oching.';$('#pco').textContent='';$('#pcp').hidden=true;if(!cfg)cfg=null}}
 $('#pcp').addEventListener('click',()=>{const v=cfg&&cfg.card?cfg.card.replace(/\D/g,''):'';if(!v)return;const ok=()=>{$('#pcp span').textContent='Nusxalandi';setTimeout(()=>$('#pcp span').textContent='Nusxalash',1800)};
@@ -1655,7 +1668,7 @@ async function paidLink(h){const m=/^mijoz-([A-Z0-9]{4,20})-([a-f0-9]{16})$/.exe
 try{const r=await fetch(API+'/api/paid?rid='+m[1]+'&sig='+m[2]);const j=await r.json();if(j.ok){LS.s('nht-paid',{rid:m[1],at:Date.now()});userUI();mijOpen();return}}catch(e){}
 toast('Havolani tekshirib bo‘lmadi. Botdagi tugmani qayta bosing yoki yuristga yozing.')}
 
-function route(){const h=hk();if(h.startsWith('mijoz-')){paidLink(h);return}if(T.some(t=>t.id===h))open(h);else if(h==='tolov')payOpen();else if(h==='oferta')mdOpen('ofr');else if(h==='royxat')regOpen(false)}
+function route(){const h=hk();if(h.startsWith('mijoz-')){paidLink(h);return}if(/^click-[A-Z0-9]{6,24}$/.test(h)){toast('⏳ To‘lov tekshirilmoqda…');watchClick(h.slice(6),1);return}if(T.some(t=>t.id===h))open(h);else if(h==='tolov')payOpen();else if(h==='oferta')mdOpen('ofr');else if(h==='royxat')regOpen(false)}
 window.addEventListener('hashchange',route);route();
 afterIntro(()=>{if(!USR()&&!mdStack.length&&$('#ed').hidden&&!hk().startsWith('mijoz-'))regOpen(inTG())});
 /* ===== Telegram ilova rejimi (oddiy va zamonaviy interfeys) ===== */
