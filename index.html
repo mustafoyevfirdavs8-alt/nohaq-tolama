@@ -2014,7 +2014,7 @@ const L2=(uz,ru)=>lang==='ru'?ru:uz;
 function aiSave(){try{localStorage.setItem('nht-ai',JSON.stringify(AIH.slice(-30)))}catch(e){}}
 function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',ul=false;for(const l of h.split('\n')){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}}if(ul)o+='</ul>';return o}
 function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'🎙️ ':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
-return`<div class="aim a">${aiMd(m.t)}${AITTS!==false?`<button type="button" class="aispk" data-aispk="${AIH.indexOf(m)}">🔊 ${L2('Tinglash','Слушать')}</button>`:''}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div>`}
+return`<div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div>`}
 const AIQ=()=>lang==='ru'?['Пришёл штраф с радара, что делать?','Какой срок обжалования штрафа?','Как взыскать алименты?','Меня незаконно уволили']:['Radar jarima keldi, nima qilay?','Jarimaga shikoyat muddati qancha?','Aliment qanday undiriladi?','Ishdan noqonuniy bo‘shatishdi'];
 function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aim a typ"><i></i><i></i><i></i></div>':''):`<div class="aiwel"><div class="aiico">⚖️</div><p>${L2('Muammoingizni o‘z so‘zlaringiz bilan ayting — qaysi qonun nima deydi va nima qilish kerakligini tushuntirib beraman.','Расскажите о проблеме своими словами — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(q=>`<button type="button" data-aiq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
 function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… gapirib bo‘lgach qo‘yib yuboring','Слушаю… отпустите, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
@@ -2086,15 +2086,15 @@ function aiBgStop(){if(AIBG){cancelAnimationFrame(AIBG);AIBG=null}}
 async function aiSend(o){if(aiSt==='busy')return;const um={r:'u',t:o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
 try{const r=await post('/api/ai',{initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',audio:o.audio||null},75000);
-if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left;aiSt='idle';aiSave();aiPaint();hap();if(o.audio&&AITTS!==false)aiSay(r.a);return}catch(e){AIH.push({r:'e',t:e.message})}
+if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left;aiSt='idle';aiSave();aiPaint();hap();if(AITTS!==false)aiSay(r.a);return}catch(e){AIH.push({r:'e',t:e.message})}
 aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
 if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}return}
 const sp=e.target.closest('[data-aispk]');if(sp){const m=AIH[+sp.dataset.aispk];if(m)aiSay(m.t,true);return}
-const q=e.target.closest('[data-aiq]');if(q){hap();aiSend({text:q.dataset.aiq});return}
+const q=e.target.closest('[data-aiq]');if(q){hap();aiUnlock();aiSend({text:q.dataset.aiq});return}
 if(e.target.closest('[data-aiclr]')){hap();aiRecStop(false);AIH=[];aiLeft=aiLeft;aiSave();aRender()}});
-document.addEventListener('submit',e=>{if(e.target.id!=='aitf')return;e.preventDefault();const i=$('#aiti'),t=i.value.trim();if(!t)return;i.value='';i.blur();aiSend({text:t})});
+document.addEventListener('submit',e=>{if(e.target.id!=='aitf')return;e.preventDefault();const i=$('#aiti'),t=i.value.trim();if(!t)return;i.value='';i.blur();aiUnlock();aiSend({text:t})});
 function aSeg(){return OFF.d.length?`<div class="aseg"><button type="button" data-asrc="our" aria-pressed="${asrc==='our'}">📄 Tayyor shablonlar<small>${T.length} ta · shu yerda to‘ldiriladi</small></button><button type="button" data-asrc="off" aria-pressed="${asrc==='off'}">🏛 Rasmiy namunalar<small>${OFF.d.length} ta · yurxizmat.uz</small></button></div>`:''}
 function tgBack(){try{const B=Telegram.WebApp.BackButton;(!$('#ed').hidden||aview!=='home'||mdStack.length)?B.show():B.hide()}catch(e){}}
 function tgBackClick(){hap();if(mdStack.length){mdClose(mdStack[mdStack.length-1]);tgBack();return}if(!$('#ed').hidden){close();return}aview='home';aRender()}
