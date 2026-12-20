@@ -575,6 +575,8 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 .ait button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;cursor:pointer}
 .aidis{font-size:11.5px;color:var(--mut);text-align:center;margin:0;line-height:1.4}.aidis a{color:var(--redt)}
 .atab .aitab i{filter:none;opacity:1}
+.orb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.orb.say .core{animation:aipul 1.2s ease-in-out infinite}.orbw:has(.orb.say) .glow{opacity:.9;animation-duration:2.4s}
+.aispk{display:inline-flex;margin-top:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:700 12.5px "Sofia Sans",sans-serif;cursor:pointer}
 .atab button[aria-current=page]{color:var(--redt)}.atab button[aria-current=page] i{filter:none;opacity:1}
 .abk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--redt);font:800 15px "Sofia Sans",sans-serif;padding:4px 0 12px;cursor:pointer}
 .ahelp{margin-top:18px;padding:14px;border-radius:14px;border:1px dashed var(--ln);color:var(--mut);font-size:14px;line-height:1.45;text-align:center}
@@ -1988,26 +1990,27 @@ ${p?`<button type="button" data-amij>💎 Mijoz bo‘limi · ${esc(p.rid)}</butt
 <button type="button" data-oferta>📃 Ommaviy oferta</button>
 <b style="margin-top:8px">Til</b><div class="lng">${[['lat','O‘zbekcha'],['ru','Русский']].map(([k,n])=>`<button type="button" class="nt" data-alang="${k}" aria-pressed="${k===L}">${n}</button>`).join('')}</div>
 <button type="button" data-asite>🌐 To‘liq saytni ochish</button></div>`}
-if(aview!=='ai'&&REC)aiRecStop(false);document.getElementById('app').classList.toggle('aimode',aview==='ai');const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
+if(aview!=='ai'&&REC)aiRecStop(false);if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
 /* ===== AI yurist (ovozli suhbat) ===== */
 let AIH=(()=>{try{const a=JSON.parse(localStorage.getItem('nht-ai')||'[]');return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}})(),aiSt='idle',aiLeft=null,REC=null;
 const L2=(uz,ru)=>lang==='ru'?ru:uz;
 function aiSave(){try{localStorage.setItem('nht-ai',JSON.stringify(AIH.slice(-30)))}catch(e){}}
 function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',ul=false;for(const l of h.split('\n')){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}}if(ul)o+='</ul>';return o}
 function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'🎙️ ':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
-return`<div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div>`}
+return`<div class="aim a">${aiMd(m.t)}${AITTS!==false?`<button type="button" class="aispk" data-aispk="${AIH.indexOf(m)}">🔊 ${L2('Tinglash','Слушать')}</button>`:''}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div>`}
 const AIQ=()=>lang==='ru'?['Пришёл штраф с радара, что делать?','Какой срок обжалования штрафа?','Как взыскать алименты?','Меня незаконно уволили']:['Radar jarima keldi, nima qilay?','Jarimaga shikoyat muddati qancha?','Aliment qanday undiriladi?','Ishdan noqonuniy bo‘shatishdi'];
 function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aim a typ"><i></i><i></i><i></i></div>':''):`<div class="aiwel"><div class="aiico">⚖️</div><p>${L2('Muammoingizni o‘z so‘zlaringiz bilan ayting — qaysi qonun nima deydi va nima qilish kerakligini tushuntirib beraman.','Расскажите о проблеме своими словами — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(q=>`<button type="button" data-aiq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
-function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… tugatgach yana bosing','Слушаю… нажмите ещё раз, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
+function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… gapirib bo‘lgach qo‘yib yuboring','Слушаю… отпустите, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
 if(aiSt==='busy')return L2('O‘ylayapman… qonunlarni tekshiryapman','Думаю… проверяю законы');
-return L2('Bosing va gapiring','Нажмите и говорите')+(aiLeft!=null?L2(` · bugun yana ${aiLeft} ta savol`,` · сегодня ещё ${aiLeft}`):'')}
+if(aiSt==='say')return L2('Javobni o‘qiyapman… to‘xtatish uchun bosing','Читаю ответ… нажмите, чтобы остановить');
+return L2('Bosib turing va gapiring','Удерживайте и говорите')+(aiLeft!=null?L2(` · bugun yana ${aiLeft} ta savol`,` · сегодня ещё ${aiLeft}`):'')}
 function aiHTML(){return`<div class="aiw"><div class="aih"><div><div class="ag">AI yurist ✨</div><p class="agp">O‘zbekiston qonunchiligi asosida javob beradi. Gapiring yoki yozing.</p></div>${AIH.length?'<button type="button" class="aiclr" data-aiclr>Yangi suhbat</button>':''}</div>
 <div class="aic nt" id="aic">${aiChat()}</div>
-<div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="core">${aiSt==='busy'?'⏳':aiSt==='rec'?'⏹':'🎙️'}</span></button></div>
+<div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="core">${aiIcon()}</span></button></div>
 <form class="ait" id="aitf"><input id="aiti" placeholder="Yoki savolingizni yozing…" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish">➤</button></form>
 <p class="aidis">AI huquqiy ma’lumot beradi, advokat emas. Muhim ishda <a href="https://t.me/tekshiribol_uz" data-ext>yuristga yozing</a>. Pasport, JShShIR, karta raqamini yozmang.</p></div></div>`}
 function aiPaint(note){if(aview!=='ai')return;const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
-o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':'');o.querySelector('.core').textContent=aiSt==='busy'?'⏳':aiSt==='rec'?'⏹':'🎙️';if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
+o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
 if(AIH.length)requestAnimationFrame(()=>{const v=$('#apv');v.scrollTop=v.scrollHeight})}
 function aiNoMic(){aiSt='idle';aiPaint(L2('Mikrofonga ruxsat berilmadi — savolni pastga yozing.','Нет доступа к микрофону — напишите вопрос ниже.'));const i=$('#aiti');if(i)i.focus()}
@@ -2017,7 +2020,7 @@ const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac
 const src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1),buf=[];let n=0;
 REC={st,ac,src,pr,buf,t0:Date.now(),sr:ac.sampleRate};
 pr.onaudioprocess=e=>{if(!REC)return;const d=e.inputBuffer.getChannelData(0);buf.push(new Float32Array(d));n+=d.length;let s=0;for(let i=0;i<d.length;i+=8)s+=d[i]*d[i];const lv=Math.min(1,Math.sqrt(s/(d.length/8))*5);const o=$('#aiorb');if(o)o.style.transform=`scale(${1+lv*.18})`;if(n/ac.sampleRate>=60)aiRecStop(true)};
-src.connect(pr);pr.connect(ac.destination);aiSt='rec';hap();aiPaint();REC.tick=setInterval(()=>{if(aiSt==='rec'){const s=$('#aist');if(s)s.textContent=aiStatus()}},500)}
+src.connect(pr);pr.connect(ac.destination);aiSt='rec';hap();aiPaint();if(!aiHeld&&!aiTapMode){aiRecStop(false);aiPaint(L2('Mikrofon tayyor. Endi tugmani bosib turib gapiring.','Микрофон готов. Теперь удерживайте кнопку и говорите.'));return}REC.tick=setInterval(()=>{if(aiSt==='rec'){const s=$('#aist');if(s)s.textContent=aiStatus()}},500)}
 catch(e){REC=null;aiNoMic()}}
 function aiRecStop(send){if(!REC)return;const R=REC;REC=null;clearInterval(R.tick);try{R.pr.onaudioprocess=null;R.pr.disconnect();R.src.disconnect()}catch(e){}R.st.getTracks().forEach(t=>t.stop());try{R.ac.close()}catch(e){}aiSt='idle';
 if(!send){aiPaint();return}
@@ -2028,14 +2031,32 @@ const k=sr/to,N=Math.floor(len/k),pcm=new Int16Array(N);for(let i=0;i<N;i++){con
 const bf=new ArrayBuffer(44+N*2),dv=new DataView(bf),W=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
 W(0,'RIFF');dv.setUint32(4,36+N*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,to,true);dv.setUint32(28,to*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,N*2,true);new Int16Array(bf,44).set(pcm);
 const u8=new Uint8Array(bf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin)}
+
+let AITTS=true,aiTapMode=false,aiHeld=false,aiDown=0;const AUD=new Audio();AUD.playsInline=true;let aiAudUrl=null;
+const aiIcon=()=>aiSt==='busy'?'⏳':aiSt==='rec'?'🎤':aiSt==='say'?'🔊':'🎙️';
+function aiUnlock(){try{AUD.muted=true;AUD.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
+function aiStopSay(){try{AUD.pause()}catch(e){}if(aiSt==='say'){aiSt='idle';aiPaint()}}
+async function aiSay(t,manual){if(aiSt==='rec'||aiSt==='busy')return;aiStopSay();aiSt='say';aiPaint(L2('Ovozli javob tayyorlanmoqda…','Готовлю голосовой ответ…'));
+try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);const r=await fetch(API+'/api/ai/tts',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({initData:initData(),text:t,lang:lang==='ru'?'ru':'uz'})});clearTimeout(tm);
+if(!r.ok||!(r.headers.get('content-type')||'').includes('audio')){let j={};try{j=await r.json()}catch(e){}if(/ulanmagan/.test(j.error||'')){AITTS=false;aiSt='idle';aiRender2();return}throw new Error(j.error||'')}
+const b=await r.blob();if(aiAudUrl)URL.revokeObjectURL(aiAudUrl);aiAudUrl=URL.createObjectURL(b);AUD.src=aiAudUrl;AUD.onended=()=>{if(aiSt==='say'){aiSt='idle';aiPaint()}};
+if(aiSt!=='say')return;aiPaint();await AUD.play()}catch(e){aiSt='idle';aiPaint(manual?L2('Ovozli javobni ochib bo‘lmadi.','Не удалось воспроизвести ответ.'):null)}}
+function aiRender2(){if(aview==='ai')aRender()}
+document.addEventListener('pointerdown',e=>{const o=e.target.closest&&e.target.closest('#aiorb');if(!o)return;e.preventDefault();if(aiSt==='busy')return;if(aiSt==='say'){return}
+aiUnlock();if(aiTapMode){if(aiSt==='rec')aiRecStop(true);else{aiHeld=true;aiRecStart()}return}
+aiHeld=true;aiDown=Date.now();try{o.setPointerCapture(e.pointerId)}catch(x){}aiRecStart()});
+const aiUp=e=>{if(!aiHeld||aiTapMode)return;aiHeld=false;if(aiSt==='rec'){if(Date.now()-aiDown<400){aiRecStop(false);aiTapMode=true;aiPaint(L2('Endi bosib, gapiring va yana bosing — yoki bosib turib gapiring.','Нажмите, скажите и нажмите снова — или удерживайте.'));return}aiRecStop(true)}};
+document.addEventListener('pointerup',aiUp);document.addEventListener('pointercancel',aiUp);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#aiorb'))e.preventDefault()});
 async function aiSend(o){if(aiSt==='busy')return;const um={r:'u',t:o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
 try{const r=await post('/api/ai',{initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',audio:o.audio||null},75000);
-if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left}catch(e){AIH.push({r:'e',t:e.message})}
+if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left;aiSt='idle';aiSave();aiPaint();hap();if(o.audio&&AITTS!==false)aiSay(r.a);return}catch(e){AIH.push({r:'e',t:e.message})}
 aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
-if(e.target.closest('#aiorb')){if(aiSt==='busy')return;if(aiSt==='rec')aiRecStop(true);else aiRecStart();return}
+if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}return}
+const sp=e.target.closest('[data-aispk]');if(sp){const m=AIH[+sp.dataset.aispk];if(m)aiSay(m.t,true);return}
 const q=e.target.closest('[data-aiq]');if(q){hap();aiSend({text:q.dataset.aiq});return}
 if(e.target.closest('[data-aiclr]')){hap();aiRecStop(false);AIH=[];aiLeft=aiLeft;aiSave();aRender()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='aitf')return;e.preventDefault();const i=$('#aiti'),t=i.value.trim();if(!t)return;i.value='';i.blur();aiSend({text:t})});
