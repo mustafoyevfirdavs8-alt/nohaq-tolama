@@ -2053,6 +2053,9 @@ let AITTS=true,aiTapMode=false,aiHeld=false,aiDown=0;const AUD=new Audio();AUD.p
 const aiIcon=()=>aiSt==='busy'?'⏳':aiSt==='rec'?'🎤':aiSt==='say'?'🔊':'🎙️';
 function aiUnlock(){try{AUD.muted=true;AUD.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
 function aiStopSay(){try{AUD.pause()}catch(e){}if(aiSt==='say'){aiSt='idle';aiPaint()}}
+function aiSayStream(id){if(aiSt==='rec')return;try{AUD.pause()}catch(e){}aiSt='say';aiPaint();
+AUD.onended=()=>{if(aiSt==='say'){aiSt='idle';aiPaint()}};AUD.onerror=()=>{if(aiSt==='say'){aiSt='idle';aiPaint()}};
+AUD.src=API+'/api/ai/say?id='+encodeURIComponent(id);const p=AUD.play();if(p&&p.catch)p.catch(()=>{if(aiSt==='say'){aiSt='idle';aiPaint(L2('Ovozni yoqish uchun ekranga bir marta bosing.','Нажмите на экран, чтобы включить звук.'))}})}
 async function aiSay(t,manual){if(aiSt==='rec'||aiSt==='busy')return;aiStopSay();aiSt='say';aiPaint(L2('Ovozli javob tayyorlanmoqda…','Готовлю голосовой ответ…'));
 try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);const r=await fetch(API+'/api/ai/tts',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({initData:initData(),text:t,lang:lang==='ru'?'ru':'uz'})});clearTimeout(tm);
 if(!r.ok||!(r.headers.get('content-type')||'').includes('audio')){let j={};try{j=await r.json()}catch(e){}if(/ulanmagan/.test(j.error||'')){AITTS=false;aiSt='idle';aiRender2();return}throw new Error(j.error||'')}
@@ -2086,7 +2089,7 @@ function aiBgStop(){if(AIBG){cancelAnimationFrame(AIBG);AIBG=null}}
 async function aiSend(o){if(aiSt==='busy')return;const um={r:'u',t:o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
 try{const r=await post('/api/ai',{initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',audio:o.audio||null},75000);
-if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left;aiSt='idle';aiSave();aiPaint();hap();if(AITTS!==false)aiSay(r.a);return}catch(e){AIH.push({r:'e',t:e.message})}
+if(r.q){um.t=r.q;um.q=1}AIH.push({r:'a',t:r.a,src:r.src||[]});aiLeft=r.left;aiSt='idle';aiSave();aiPaint();hap();if(AITTS!==false){if(r.say)aiSayStream(r.say);else aiSay(r.a)}return}catch(e){AIH.push({r:'e',t:e.message})}
 aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
