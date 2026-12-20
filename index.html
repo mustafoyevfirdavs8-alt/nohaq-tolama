@@ -14,7 +14,7 @@
 <meta name="claude:search" content="Nohaq to‘lama: oddiy odamlar uchun yuridik hujjat konstruktori va yuridik xizmatlar sayti. Jarimalar ustidan shikoyat, sudga da’vo (aliment, qarz), oldi-sotdi, ijara, qarz va mehnat shartnomalari, arizalar, ishonchnoma va talabnomalarni shablon asosida to‘ldirib, Word faylini yuklab olish. 60 ta shablon kategoriya daraxti, huquqiy asoslar va hujjatga buyurtma shakli bilan; lotin, kirill va rus tillarida, oq/qora rejimli 3D bolg‘ali sayt.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("nht-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain-spoken, trustworthy helper for an ordinary driver who just got an unfair fine.
    IDEA: the fine notice itself — a paper slip that gets stamped NOHAQ, then turned into a complaint.
@@ -621,6 +621,42 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 #app.aimode .ait input:focus{outline:none;border-color:rgba(255,200,80,.6);background:rgba(255,255,255,.12)}
 #app.aimode .ait button{position:absolute;right:5px;top:5px;width:42px;height:42px;display:grid;place-items:center}
 #app.aimode .aidis{font-size:11.5px;color:rgba(255,255,255,.6)}#app.aimode .aidis a{color:#ffd34d;text-decoration:none;font-weight:700}
+
+/* AI yurist — professional uslub (v3) */
+#app.aimode{--n:#0c1014;--sf2:#161c24;--ln2:#263040;--gold:#c9a45c;--tx:#eef1f5;--mu:#8c96a3;background:var(--n)}
+#app.aimode .ah{background:rgba(12,16,20,.82);border-color:var(--ln2)}
+#app.aimode .atab{background:rgba(12,16,20,.92);border-color:var(--ln2)}
+.atab i{display:grid;place-items:center;height:24px}.atab .ic{width:23px;height:23px}
+#app.aimode .ag{font:600 30px/1.1 Literata,Georgia,serif;letter-spacing:-.01em;color:var(--tx);background:none;-webkit-text-fill-color:currentColor}
+#app.aimode .agp{color:var(--mu);font-size:14px;margin-top:6px}
+#app.aimode .aiclr{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--ln2);color:var(--tx);backdrop-filter:none;-webkit-backdrop-filter:none}.aiclr .ic{width:15px;height:15px}
+.aihi{font:500 19px/1.5 Literata,Georgia,serif!important;color:var(--tx)!important;text-shadow:none;max-width:34ch!important}
+#app.aimode .aiq button{background:var(--sf2);border:1px solid var(--ln2);color:var(--tx);padding:9px 14px 9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:600}
+.aiq .ic{width:18px;height:18px;color:var(--gold);flex:none}
+#app.aimode .aim{animation:none;font-size:15.5px;line-height:1.55;border-radius:18px;backdrop-filter:none;-webkit-backdrop-filter:none}
+#app.aimode .aim.u{background:#e01f2d;box-shadow:none;border-bottom-right-radius:6px}
+#app.aimode .aim.a{background:var(--sf2);border:1px solid var(--ln2);border-bottom-left-radius:6px;color:var(--tx)}
+#app.aimode .aim.a b{color:#fff}
+.aim .nx{margin-top:10px!important;padding:8px 0 0 12px;border-left:2px solid var(--gold);color:var(--tx)}
+.aim .nx::before{content:"Keyingi qadam";display:block;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:2px}
+:lang(ru) .aim .nx::before{content:"Что делать дальше"}
+#app.aimode .aisrc a{background:transparent;border:1px solid var(--ln2);color:var(--mu);display:inline-flex;gap:6px;align-items:center}.aisrc a b{color:var(--gold);font:600 14px Literata,serif}
+.aivo{display:inline-flex;vertical-align:-3px;margin-right:6px}.aivo .ic{width:16px;height:16px}
+.aiav{box-shadow:0 0 0 1px var(--ln2)}
+#app.aimode .aim.e{color:#f3b4b9}
+#app.aimode .aist{background:none;border:0;padding:0;color:var(--mu);font-size:13px;backdrop-filter:none;-webkit-backdrop-filter:none}
+#app.aimode .aibar{background:linear-gradient(to bottom,rgba(12,16,20,0),rgba(12,16,20,.9) 30px,var(--n))}
+.orb .ofrm{box-shadow:inset 0 0 0 2px rgba(255,255,255,.16)}
+.orb .obadge{background:#fff;color:#0c1014}.orb .obadge .ic{width:17px;height:17px}
+.orb.rec .obadge{background:#e01f2d;color:#fff}.orb.busy .obadge .ic{animation:aispin .9s linear infinite}@keyframes aispin{to{transform:rotate(360deg)}}
+.orb.busy .obadge,.orb.say .obadge{animation:none!important}
+#app.aimode .orbw .glow{display:none}
+#app.aimode .ait input{background:var(--sf2);border:1px solid var(--ln2);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--tx)}
+#app.aimode .ait input:focus{border-color:var(--gold);background:var(--sf2)}
+#app.aimode .ait button{background:var(--gold);color:#0c1014;box-shadow:none;text-shadow:none}.ait .ic{width:20px;height:20px}
+#app.aimode .aidis{color:var(--mu)}#app.aimode .aidis a{color:var(--gold)}
+#app.aimode #apv{background-image:none}
+@media (prefers-reduced-motion:reduce){#aibg{display:none}.orb .lawimg{transform:none!important}}
 .atab button[aria-current=page]{color:var(--redt)}.atab button[aria-current=page] i{filter:none;opacity:1}
 .abk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--redt);font:800 15px "Sofia Sans",sans-serif;padding:4px 0 12px;cursor:pointer}
 .ahelp{margin-top:18px;padding:14px;border-radius:14px;border:1px dashed var(--ln);color:var(--mut);font-size:14px;line-height:1.45;text-align:center}
@@ -2035,26 +2071,42 @@ ${p?`<button type="button" data-amij>💎 Mijoz bo‘limi · ${esc(p.rid)}</butt
 <b style="margin-top:8px">Til</b><div class="lng">${[['lat','O‘zbekcha'],['ru','Русский']].map(([k,n])=>`<button type="button" class="nt" data-alang="${k}" aria-pressed="${k===L}">${n}</button>`).join('')}</div>
 <button type="button" data-asite>🌐 To‘liq saytni ochish</button></div>`}
 if(aview!=='ai'&&REC)aiRecStop(false);if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');if(aview==='ai')aiBgStart();else aiBgStop();document.getElementById('app').classList.toggle('aichat',aview==='ai'&&AIH.length>0);const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
+const IC=(()=>{const w=(d,sw)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return{
+car:w('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/><path d="M6 11h12"/>'),
+clock:w('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+fam:w('<circle cx="8" cy="7" r="2.6"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 20v-2.5A4.5 4.5 0 0 1 8 13a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M13.5 20v-2a3 3 0 0 1 6 0v2"/>'),
+case:w('<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/>'),
+mic:w('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',2),
+stop:w('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',2),
+spk:w('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',2),
+wait:w('<path d="M12 3a9 9 0 1 0 9 9"/>',2.2),
+up:w('<path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/>',2.4),
+redo:w('<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4.5v4h4"/>',2),
+home:w('<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>'),
+doc:w('<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4"/><path d="M9.5 12.5h6M9.5 16h6"/>'),
+ai:w('<path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><circle cx="12" cy="12" r="5"/><path d="M12 9.5v5M9.5 12h5"/>'),
+law:w('<path d="M12 4v16"/><path d="M5 20h14"/><path d="M4 8h16"/><path d="M6.5 8 4 14a3 3 0 0 0 5 0z"/><path d="M17.5 8 15 14a3 3 0 0 0 5 0z"/>'),
+user:w('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')}})();
 /* ===== AI yurist (ovozli suhbat) ===== */
 let AIH=(()=>{try{const a=JSON.parse(localStorage.getItem('nht-ai')||'[]');return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}})(),aiSt='idle',aiLeft=null,REC=null;
 const L2=(uz,ru)=>lang==='ru'?ru:uz;
 function aiSave(){try{localStorage.setItem('nht-ai',JSON.stringify(AIH.slice(-30)))}catch(e){}}
-function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',ul=false;for(const l of h.split('\n')){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}}if(ul)o+='</ul>';return o}
-function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'<span class="aivo">🎙️</span>':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
-return`<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div></div>`}
-const AIQ=()=>lang==='ru'?[['🚗','Пришёл штраф с радара'],['⏳','Срок обжалования штрафа'],['👶','Как взыскать алименты'],['💼','Незаконно уволили']]:[['🚗','Radar jarima keldi'],['⏳','Shikoyat muddati qancha?'],['👶','Aliment qanday undiriladi?'],['💼','Ishdan noqonuniy bo‘shatishdi']];
-function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>':''):`<div class="aiwel"><p class="aihi">${L2('Salom! 👋 Men <b>AI yuristman</b>.<br>Muammoingizni ayting — qonun nima deyishini va nima qilish kerakligini tushuntiraman.','Здравствуйте! 👋 Я <b>AI-юрист</b>.<br>Расскажите о проблеме — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(([i,q])=>`<button type="button" data-aiq="${esc(q)}"><span class="qi">${i}</span><span>${esc(q)}</span></button>`).join('')}</div></div>`}
+function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',ul=false;for(const l of h.split('\n')){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim()){const n=l.match(/^\s*(?:👉|➡️|→)\s*(?:(?:<b>)?(?:Keyingi qadam|Что делать дальше|Следующий шаг)\s*:?\s*(?:<\/b>)?\s*:?\s*)?(.*)/i);o+=n?'<p class="nx">'+n[1]+'</p>':'<p>'+l+'</p>'}}}if(ul)o+='</ul>';return o}
+function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?`<span class="aivo">${IC.mic}</span>`:''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">${esc(m.t)}</div>`;
+return`<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext><b>§</b>${esc(s.t)}</a>`).join('')}</div>`:''}</div></div>`}
+const AIQ=()=>lang==='ru'?[['car','Пришёл штраф с радара'],['clock','Срок обжалования штрафа'],['fam','Как взыскать алименты'],['case','Незаконно уволили']]:[['car','Radar jarima keldi'],['clock','Shikoyat muddati qancha?'],['fam','Aliment qanday undiriladi?'],['case','Ishdan noqonuniy bo‘shatishdi']];
+function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>':''):`<div class="aiwel"><p class="aihi">${L2('Assalomu alaykum. Muammoingizni o‘z so‘zlaringiz bilan ayting — qaysi qonun nima deyishini va nima qilish kerakligini tushuntirib beraman.','Здравствуйте. Расскажите о проблеме своими словами — объясню, что говорит закон и что делать дальше.')}</p><div class="aiq">${AIQ().map(([i,q])=>`<button type="button" data-aiq="${esc(q)}">${IC[i]}<span>${esc(q)}</span></button>`).join('')}</div></div>`}
 function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… gapirib bo‘lgach qo‘yib yuboring','Слушаю… отпустите, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
 if(aiSt==='busy')return L2('O‘ylayapman… qonunlarni tekshiryapman','Думаю… проверяю законы');
 if(aiSt==='say')return L2('Javobni o‘qiyapman… to‘xtatish uchun bosing','Читаю ответ… нажмите, чтобы остановить');
 return L2('Bosib turing va gapiring','Удерживайте и говорите')+(aiLeft!=null?L2(` · bugun yana ${aiLeft} ta savol`,` · сегодня ещё ${aiLeft}`):'')}
-function aiHTML(){return`<div class="aiw${AIH.length?'':' aiempty'}"><div class="aitop"><div><span class="ailive"><i></i>${L2('Onlayn','Онлайн')}</span><div class="ag">AI yurist</div><p class="agp">${L2('O‘zbekiston qonunchiligi asosida · ovozli','По законам Узбекистана · голосом')}</p></div>${AIH.length?`<button type="button" class="aiclr" data-aiclr>↺ ${L2('Yangi','Новый')}</button>`:''}</div>
+function aiHTML(){return`<div class="aiw${AIH.length?'':' aiempty'}"><div class="aitop"><div><div class="ag">AI yurist</div><p class="agp">${L2('O‘zbekiston qonunchiligi bo‘yicha savol-javob','Вопросы по законодательству Узбекистана')}</p></div>${AIH.length?`<button type="button" class="aiclr" data-aiclr>${IC.redo}${L2('Yangi suhbat','Новый чат')}</button>`:''}</div>
 <div class="aic nt" id="aic">${aiChat()}</div>
 <div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><canvas id="aring" width="220" height="220"></canvas><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="ofrm"><img class="lawimg" src="lawyer.webp" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lawfb',textContent:'👨‍⚖️'}))"></span><span class="core obadge">${aiIcon()}</span></button></div>
-<form class="ait" id="aitf"><input id="aiti" placeholder="${L2('Savolingizni yozing…','Напишите вопрос…')}" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
-<p class="aidis">ⓘ ${L2('AI huquqiy ma’lumot beradi, advokat emas.','AI даёт правовую информацию, не адвокат.')} <a href="https://t.me/tekshiribol_uz" data-ext>${L2('Yuristga yozish','Написать юристу')}</a></p></div></div>`}
+<form class="ait" id="aitf"><input id="aiti" placeholder="${L2('Savolingizni yozing…','Напишите вопрос…')}" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish">${IC.up}</button></form>
+<p class="aidis">${L2('Javoblar huquqiy maslahat o‘rnini bosmaydi.','Ответы не заменяют консультацию юриста.')} <a href="https://t.me/tekshiribol_uz" data-ext>${L2('Yuristga yozish','Написать юристу')}</a></p></div></div>`}
 function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
-o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
+o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').innerHTML=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
 if(AIH.length)requestAnimationFrame(()=>{const v=$('#apv');v.scrollTop=v.scrollHeight})}
 function aiNoMic(){aiSt='idle';aiPaint(L2('Mikrofonga ruxsat berilmadi — savolni pastga yozing.','Нет доступа к микрофону — напишите вопрос ниже.'));const i=$('#aiti');if(i)i.focus()}
@@ -2077,7 +2129,7 @@ W(0,'RIFF');dv.setUint32(4,36+N*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16
 const u8=new Uint8Array(bf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin)}
 
 let AITTS=true,aiTapMode=false,aiHeld=false,aiDown=0;const AUD=new Audio();AUD.playsInline=true;let aiAudUrl=null;
-const aiIcon=()=>aiSt==='busy'?'⏳':aiSt==='rec'?'🎤':aiSt==='say'?'🔊':'🎙️';
+const aiIcon=()=>aiSt==='busy'?IC.wait:aiSt==='rec'?IC.stop:aiSt==='say'?IC.spk:IC.mic;
 function aiUnlock(){try{AUD.muted=true;AUD.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
 function aiStopSay(){try{AUD.pause()}catch(e){}if(aiSt==='say'){aiSt='idle';aiPaint()}}
 function aiSayStream(id){if(aiSt==='rec')return;try{AUD.pause()}catch(e){}aiSt='say';aiPaint();
@@ -2100,19 +2152,18 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closes
 let AIBG=null,aiLv=0,aiLvS=0;
 function aiRing(t){const c=document.getElementById('aring');if(!c)return;const g=c.getContext('2d'),W=c.width,cx=W/2,on=aiSt!=='idle';g.clearRect(0,0,W,W);if(!on&&aiLvS<.02)return;
 const N=56,r0=W*.335;for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2,n=.5+.5*Math.sin(i*1.7+t*7)*Math.sin(i*.6-t*4.3),L=4+(aiSt==='busy'?6+6*Math.sin(t*6+i*.5):22*aiLvS*(.35+n));
-const hue=(i/N*300+t*40)%360;g.strokeStyle=`hsla(${hue},95%,65%,${.55+.4*aiLvS})`;g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cx+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*(r0+L),cx+Math.sin(a)*(r0+L));g.stroke()}}
+const k=.5+.5*Math.sin(i/N*Math.PI*2+t*1.5);g.strokeStyle=`rgba(${Math.round(224+(201-224)*k)},${Math.round(31+(164-31)*k)},${Math.round(45+(92-45)*k)},${.5+.45*aiLvS})`;g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cx+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*(r0+L),cx+Math.sin(a)*(r0+L));g.stroke()}}
 function aiBgStart(){const app=document.getElementById('app');if(!app)return;let c=document.getElementById('aibg');
 if(!c){c=document.createElement('canvas');c.id='aibg';c.width=72;c.height=144;app.prepend(c)}
 if(AIBG)return;const x=c.getContext('2d');let t=0,last=performance.now();
-const A=[{c:[124,58,237],x:.18,y:.10,r:.95,p:0},{c:[56,120,255],x:.86,y:.26,r:.85,p:1.7},{c:[236,72,153],x:.55,y:.02,r:.75,p:3.1},{c:[224,31,45],x:.12,y:.78,r:.7,p:4.4},{c:[20,184,166],x:.92,y:.92,r:.75,p:2.4}];
+const A=[{c:[224,31,45],x:.5,y:.86,r:.95,p:0,a:.34},{c:[201,164,92],x:.12,y:.05,r:.7,p:1.7,a:.10},{c:[60,90,140],x:.95,y:.25,r:.8,p:3.1,a:.14}];
 const f=now=>{AIBG=requestAnimationFrame(f);if(document.hidden)return;let dt=Math.min(.05,(now-last)/1000);last=now;
 const sp=aiSt==='busy'?2.2:aiSt==='rec'?1.5:aiSt==='say'?1.3:.45;t+=dt*sp;
 let tgt=aiSt==='rec'?aiLv:aiSt==='say'?.35+.3*Math.abs(Math.sin(t*5.3))*Math.abs(Math.sin(t*2.1)):aiSt==='busy'?.3+.15*Math.sin(t*3):0;aiLvS+=(tgt-aiLvS)*Math.min(1,dt*8);
-const W=c.width,H=c.height;const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b0a16');bg.addColorStop(.55,'#07070d');bg.addColorStop(1,'#0d0712');x.globalCompositeOperation='source-over';x.fillStyle=bg;x.fillRect(0,0,W,H);
+const W=c.width,H=c.height;const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f141b');bg.addColorStop(1,'#0a0d12');x.globalCompositeOperation='source-over';x.fillStyle=bg;x.fillRect(0,0,W,H);
 x.globalCompositeOperation='lighter';
-for(const a of A){const px=(a.x+.08*Math.sin(t*.35+a.p))*W,py=(a.y+.05*Math.cos(t*.3+a.p*1.3))*H,rr=a.r*W*(1+.08*Math.sin(t*.5+a.p)+aiLvS*.15);const g=x.createRadialGradient(px,py,0,px,py,rr);const[r,gg,b]=a.c;g.addColorStop(0,`rgba(${r},${gg},${b},.42)`);g.addColorStop(.5,`rgba(${r},${gg},${b},.14)`);g.addColorStop(1,`rgba(${r},${gg},${b},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}
-for(let k=0;k<3;k++){x.beginPath();for(let i=0;i<=40;i++){const u=i/40,px=u*W,py=H*(.2+k*.07)+Math.sin(u*4+t*(.6+k*.2)+k*2)*H*.05+Math.sin(u*9-t*.9)*H*.015;i?x.lineTo(px,py):x.moveTo(px,py)}x.lineTo(W,0);x.lineTo(0,0);x.closePath();const hue=[270,215,320][k];x.fillStyle=`hsla(${hue},90%,60%,${.05+aiLvS*.05})`;x.fill()}
-const e=Math.max(0,aiLvS-.02);if(e>0){const m=2,ww=W-2*m,hh=H-2*m,per=2*(ww+hh),seg=60;x.lineWidth=2.2+e*4;for(let i=0;i<seg;i++){const d0=i/seg*per,d1=(i+1)/seg*per;const pt=d=>d<ww?[m+d,m]:d<ww+hh?[m+ww,m+d-ww]:d<2*ww+hh?[m+ww-(d-ww-hh),m+hh]:[m,m+hh-(d-2*ww-hh)];const[a0,b0]=pt(d0),[a1,b1]=pt(d1);x.strokeStyle=`hsla(${(i/seg*360+t*90)%360},95%,62%,${Math.min(1,.35+e*1.1)})`;x.beginPath();x.moveTo(a0,b0);x.lineTo(a1,b1);x.stroke()}}
+for(const a of A){const px=(a.x+.08*Math.sin(t*.35+a.p))*W,py=(a.y+.05*Math.cos(t*.3+a.p*1.3))*H,rr=a.r*W*(1+.08*Math.sin(t*.5+a.p)+aiLvS*.15);const g=x.createRadialGradient(px,py,0,px,py,rr);const[r,gg,b]=a.c;g.addColorStop(0,`rgba(${r},${gg},${b},${(a.a*(1+aiLvS*1.2)).toFixed(3)})`);g.addColorStop(.5,`rgba(${r},${gg},${b},${(a.a*.35).toFixed(3)})`);g.addColorStop(1,`rgba(${r},${gg},${b},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}
+const e=Math.max(0,aiLvS-.02);if(e>0){const m=2,ww=W-2*m,hh=H-2*m,per=2*(ww+hh),seg=60;x.lineWidth=2.2+e*4;for(let i=0;i<seg;i++){const d0=i/seg*per,d1=(i+1)/seg*per;const pt=d=>d<ww?[m+d,m]:d<ww+hh?[m+ww,m+d-ww]:d<2*ww+hh?[m+ww-(d-ww-hh),m+hh]:[m,m+hh-(d-2*ww-hh)];const[a0,b0]=pt(d0),[a1,b1]=pt(d1);{const k=.5+.5*Math.sin(i/seg*Math.PI*4+t*2);x.strokeStyle=`rgba(${Math.round(224+(201-224)*k)},${Math.round(31+(164-31)*k)},${Math.round(45+(92-45)*k)},${Math.min(1,.3+e)})`}x.beginPath();x.moveTo(a0,b0);x.lineTo(a1,b1);x.stroke()}}
 x.globalCompositeOperation='source-over';
 const li=document.querySelector('.lawimg');if(li){let ty=Math.sin(t*1.6)*1.5,rot=0,sc=1+Math.sin(t*1.6)*.012;if(aiSt==='rec'){rot=-5+Math.sin(t*2)*1.5;sc=1.03+aiLvS*.05}else if(aiSt==='busy'){rot=Math.sin(t*1.4)*6;ty=-2}else if(aiSt==='say'){ty=-aiLvS*7;sc=1+aiLvS*.04;rot=Math.sin(t*3)*2}li.style.transform=`translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`}
 aiRing(t);
@@ -2137,7 +2188,7 @@ function tgBackClick(){hap();if(mdStack.length){mdClose(mdStack[mdStack.length-1
 if(APPMODE){
 const lg=document.querySelector('#intro .lg img')||document.querySelector('.brand img');
 document.body.insertAdjacentHTML('beforeend',`<div id="app"><header class="ah"><img alt="" src="${lg?lg.src:''}"><div><b>NO haq TO‘LAMA</b><small>Yuridik yordamchi</small></div><span class="sp"></span><button type="button" class="ahb" data-av="me" aria-label="Profil">👤</button></header><main id="apv"></main>
-<nav class="atab"><button type="button" data-av="home"><i>🏠</i>Bosh sahifa</button><button type="button" data-av="docs"><i>📄</i>Hujjatlar</button><button type="button" data-av="ai" class="aitab"><i>✨</i>AI yurist</button><button type="button" data-av="lawyer"><i>👨‍⚖️</i>Yurist</button><button type="button" data-av="me"><i>👤</i>Profil</button></nav></div>`);
+<nav class="atab"><button type="button" data-av="home"><i>${IC.home}</i>Bosh sahifa</button><button type="button" data-av="docs"><i>${IC.doc}</i>Hujjatlar</button><button type="button" data-av="ai" class="aitab"><i>${IC.ai}</i>AI yurist</button><button type="button" data-av="lawyer"><i>${IC.law}</i>Yurist</button><button type="button" data-av="me"><i>${IC.user}</i>Profil</button></nav></div>`);
 document.documentElement.classList.add('tgapp');
 if(hk()==='rasmiy'){aview='docs';asrc='off'}
 $('#app').addEventListener('click',e=>{const of=e.target.closest('[data-aoff]');if(of){hap();oOpen(of.dataset.aoff);return}
