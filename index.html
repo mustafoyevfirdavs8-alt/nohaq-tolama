@@ -594,6 +594,33 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 #app.aimode .aibar{background:linear-gradient(to bottom,rgba(11,11,13,0),rgba(11,11,13,.82) 34px,rgba(11,11,13,.9))}
 #app.aimode .ait input{background:rgba(14,14,18,.55);border-color:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}#app.aimode .ait input::placeholder{color:rgba(255,255,255,.6)}
 #app.aimode .aidis a{color:#ffd8dc}#app.aimode .ait button{background:linear-gradient(135deg,#ffc824 0%,#ff5c82 52%,#9b2cf0 100%);color:#fff;box-shadow:0 6px 18px -6px rgba(255,92,130,.7);text-shadow:0 1px 3px rgba(0,0,0,.3)}#app.aimode .ait button:active{transform:scale(.94)}#app.aimode .orbw .glow{opacity:.15}
+
+/* AI yurist — yangi dizayn */
+#app.aimode .aiw{gap:0}.aitop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:2px}
+.ailive{display:inline-flex;align-items:center;gap:6px;font:800 11px "Sofia Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7dffb0;background:rgba(40,200,120,.14);border:1px solid rgba(125,255,176,.25);padding:4px 9px;border-radius:999px;margin-bottom:8px}
+.ailive i{width:7px;height:7px;border-radius:50%;background:#3dff8f;box-shadow:0 0 0 0 rgba(61,255,143,.7);animation:ailive 1.8s infinite}
+@keyframes ailive{70%{box-shadow:0 0 0 7px rgba(61,255,143,0)}100%{box-shadow:0 0 0 0 rgba(61,255,143,0)}}
+#app.aimode .ag{font:900 32px/1.05 "Sofia Sans",sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#fff 0%,#ffe9a8 45%,#ffb3c6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#app.aimode .agp{margin:4px 0 0;font-size:13.5px}
+#app.aimode .aiclr{padding:8px 13px;font-size:13px}
+.aiwel{text-align:left;padding:16px 0 4px}.aihi{color:#fff!important;font-size:18px;line-height:1.4;margin:0 0 16px!important;max-width:none!important;text-shadow:0 2px 16px rgba(0,0,0,.35)}.aihi b{background:linear-gradient(90deg,#ffd34d,#ff7aa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aiq{display:flex!important;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.aiq::-webkit-scrollbar{display:none}#app.aimode .aiq button{flex:none;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;font-size:14px;line-height:1.2;white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:transform .15s,background .15s}
+#app.aimode .aiq button:active{transform:scale(.97);background:rgba(255,255,255,.14)}.aiq .qi{font-size:17px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.aic{gap:12px;padding-top:14px}.aimr{display:flex;align-items:flex-end;gap:8px;max-width:92%}.aiav{width:30px;height:30px;border-radius:50%;flex:none;object-fit:cover;object-position:50% 20%;background:radial-gradient(circle at 50% 35%,#ff7a84,#e01f2d 60%,#7d0c16);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.aimr .aim{max-width:100%}#app.aimode .aim{border-radius:22px;font-size:15.5px;animation:aiin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes aiin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+#app.aimode .aim.u{background:linear-gradient(135deg,#ff5c82,#9b2cf0);color:#fff;border:0;border-bottom-right-radius:8px;box-shadow:0 8px 22px -10px rgba(155,44,240,.8)}
+#app.aimode .aim.a{border-bottom-left-radius:8px;background:rgba(18,18,24,.62)}
+.aivo{margin-right:4px;opacity:.9}
+#app.aimode .aibar{gap:8px;padding:22px 16px 8px}
+#app.aimode .aist{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12.5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.orbw{width:104px;height:104px}.orb{width:104px;height:104px}.aiw.aiempty .orbw,.aiw.aiempty .orb{width:124px;height:124px}
+#aring{position:absolute;left:50%;top:50%;width:186%;height:186%;transform:translate(-50%,-50%);pointer-events:none}
+.orb .obadge{width:34px;height:34px;font-size:16px}
+#app.aimode .ait{position:relative;margin-top:4px}#app.aimode .ait input{height:52px;padding:0 60px 0 20px;font-size:16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+#app.aimode .ait input:focus{outline:none;border-color:rgba(255,200,80,.6);background:rgba(255,255,255,.12)}
+#app.aimode .ait button{position:absolute;right:5px;top:5px;width:42px;height:42px;display:grid;place-items:center}
+#app.aimode .aidis{font-size:11.5px;color:rgba(255,255,255,.6)}#app.aimode .aidis a{color:#ffd34d;text-decoration:none;font-weight:700}
 .atab button[aria-current=page]{color:var(--redt)}.atab button[aria-current=page] i{filter:none;opacity:1}
 .abk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--redt);font:800 15px "Sofia Sans",sans-serif;padding:4px 0 12px;cursor:pointer}
 .ahelp{margin-top:18px;padding:14px;border-radius:14px;border:1px dashed var(--ln);color:var(--mut);font-size:14px;line-height:1.45;text-align:center}
@@ -2013,19 +2040,19 @@ let AIH=(()=>{try{const a=JSON.parse(localStorage.getItem('nht-ai')||'[]');retur
 const L2=(uz,ru)=>lang==='ru'?ru:uz;
 function aiSave(){try{localStorage.setItem('nht-ai',JSON.stringify(AIH.slice(-30)))}catch(e){}}
 function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',ul=false;for(const l of h.split('\n')){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+='<li>'+m[1]+'</li>'}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+='<p>'+l+'</p>'}}if(ul)o+='</ul>';return o}
-function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'🎙️ ':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
-return`<div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div>`}
-const AIQ=()=>lang==='ru'?['Пришёл штраф с радара, что делать?','Какой срок обжалования штрафа?','Как взыскать алименты?','Меня незаконно уволили']:['Radar jarima keldi, nima qilay?','Jarimaga shikoyat muddati qancha?','Aliment qanday undiriladi?','Ishdan noqonuniy bo‘shatishdi'];
-function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aim a typ"><i></i><i></i><i></i></div>':''):`<div class="aiwel"><div class="aiico">⚖️</div><p>${L2('Muammoingizni o‘z so‘zlaringiz bilan ayting — qaysi qonun nima deydi va nima qilish kerakligini tushuntirib beraman.','Расскажите о проблеме своими словами — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(q=>`<button type="button" data-aiq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
+function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'<span class="aivo">🎙️</span>':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
+return`<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}</div></div>`}
+const AIQ=()=>lang==='ru'?[['🚗','Пришёл штраф с радара'],['⏳','Срок обжалования штрафа'],['👶','Как взыскать алименты'],['💼','Незаконно уволили']]:[['🚗','Radar jarima keldi'],['⏳','Shikoyat muddati qancha?'],['👶','Aliment qanday undiriladi?'],['💼','Ishdan noqonuniy bo‘shatishdi']];
+function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>':''):`<div class="aiwel"><p class="aihi">${L2('Salom! 👋 Men <b>AI yuristman</b>.<br>Muammoingizni ayting — qonun nima deyishini va nima qilish kerakligini tushuntiraman.','Здравствуйте! 👋 Я <b>AI-юрист</b>.<br>Расскажите о проблеме — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(([i,q])=>`<button type="button" data-aiq="${esc(q)}"><span class="qi">${i}</span><span>${esc(q)}</span></button>`).join('')}</div></div>`}
 function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… gapirib bo‘lgach qo‘yib yuboring','Слушаю… отпустите, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
 if(aiSt==='busy')return L2('O‘ylayapman… qonunlarni tekshiryapman','Думаю… проверяю законы');
 if(aiSt==='say')return L2('Javobni o‘qiyapman… to‘xtatish uchun bosing','Читаю ответ… нажмите, чтобы остановить');
 return L2('Bosib turing va gapiring','Удерживайте и говорите')+(aiLeft!=null?L2(` · bugun yana ${aiLeft} ta savol`,` · сегодня ещё ${aiLeft}`):'')}
-function aiHTML(){return`<div class="aiw"><div class="aih"><div><div class="ag">AI yurist ✨</div><p class="agp">O‘zbekiston qonunchiligi asosida javob beradi. Gapiring yoki yozing.</p></div>${AIH.length?'<button type="button" class="aiclr" data-aiclr>Yangi suhbat</button>':''}</div>
+function aiHTML(){return`<div class="aiw${AIH.length?'':' aiempty'}"><div class="aitop"><div><span class="ailive"><i></i>${L2('Onlayn','Онлайн')}</span><div class="ag">AI yurist</div><p class="agp">${L2('O‘zbekiston qonunchiligi asosida · ovozli','По законам Узбекистана · голосом')}</p></div>${AIH.length?`<button type="button" class="aiclr" data-aiclr>↺ ${L2('Yangi','Новый')}</button>`:''}</div>
 <div class="aic nt" id="aic">${aiChat()}</div>
-<div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="ofrm"><img class="lawimg" src="lawyer.webp" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lawfb',textContent:'👨‍⚖️'}))"></span><span class="core obadge">${aiIcon()}</span></button></div>
-<form class="ait" id="aitf"><input id="aiti" placeholder="Yoki savolingizni yozing…" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish">➤</button></form>
-<p class="aidis">AI huquqiy ma’lumot beradi, advokat emas. Muhim ishda <a href="https://t.me/tekshiribol_uz" data-ext>yuristga yozing</a>. Pasport, JShShIR, karta raqamini yozmang.</p></div></div>`}
+<div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><canvas id="aring" width="220" height="220"></canvas><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="ofrm"><img class="lawimg" src="lawyer.webp" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lawfb',textContent:'👨‍⚖️'}))"></span><span class="core obadge">${aiIcon()}</span></button></div>
+<form class="ait" id="aitf"><input id="aiti" placeholder="${L2('Savolingizni yozing…','Напишите вопрос…')}" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+<p class="aidis">ⓘ ${L2('AI huquqiy ma’lumot beradi, advokat emas.','AI даёт правовую информацию, не адвокат.')} <a href="https://t.me/tekshiribol_uz" data-ext>${L2('Yuristga yozish','Написать юристу')}</a></p></div></div>`}
 function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
 o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
@@ -2071,6 +2098,9 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closes
 
 /* AI fon: rangli suyuq "to'lqin" */
 let AIBG=null,aiLv=0,aiLvS=0;
+function aiRing(t){const c=document.getElementById('aring');if(!c)return;const g=c.getContext('2d'),W=c.width,cx=W/2,on=aiSt!=='idle';g.clearRect(0,0,W,W);if(!on&&aiLvS<.02)return;
+const N=56,r0=W*.335;for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2,n=.5+.5*Math.sin(i*1.7+t*7)*Math.sin(i*.6-t*4.3),L=4+(aiSt==='busy'?6+6*Math.sin(t*6+i*.5):22*aiLvS*(.35+n));
+const hue=(i/N*300+t*40)%360;g.strokeStyle=`hsla(${hue},95%,65%,${.55+.4*aiLvS})`;g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cx+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*(r0+L),cx+Math.sin(a)*(r0+L));g.stroke()}}
 function aiBgStart(){const app=document.getElementById('app');if(!app)return;let c=document.getElementById('aibg');
 if(!c){c=document.createElement('canvas');c.id='aibg';c.width=90;c.height=160;app.prepend(c)}
 if(AIBG)return;const x=c.getContext('2d');let t=0,last=performance.now();
@@ -2083,6 +2113,7 @@ for(const l of L){const k=1+aiLvS*.45,ccx=cx+(l.ox+.06*Math.sin(t*.7+l.p))*W,ccy
 x.beginPath();for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,w=1+.16*Math.sin(3*a+t*l.s+l.p)+.1*Math.sin(5*a-t*1.3*l.s+l.p*2)+.07*Math.sin(2*a+t*.8);const px=ccx+Math.cos(a)*rr*w,py=ccy+Math.sin(a)*rr*w*1.08;i?x.lineTo(px,py):x.moveTo(px,py)}
 const g=x.createRadialGradient(ccx,ccy,rr*.1,ccx,ccy,rr*1.15);const[r,gg,b]=l.c;g.addColorStop(0,`rgba(${r},${gg},${b},.95)`);g.addColorStop(.6,`rgba(${r},${gg},${b},.75)`);g.addColorStop(1,`rgba(${r},${gg},${b},0)`);x.fillStyle=g;x.fill()}
 const li=document.querySelector('.lawimg');if(li){let ty=Math.sin(t*1.6)*1.5,rot=0,sc=1+Math.sin(t*1.6)*.012;if(aiSt==='rec'){rot=-5+Math.sin(t*2)*1.5;sc=1.03+aiLvS*.05}else if(aiSt==='busy'){rot=Math.sin(t*1.4)*6;ty=-2}else if(aiSt==='say'){ty=-aiLvS*7;sc=1+aiLvS*.04;rot=Math.sin(t*3)*2}li.style.transform=`translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`}
+aiRing(t);
 x.globalAlpha=.35+aiLvS*.4;x.strokeStyle='rgba(255,255,210,.9)';x.lineWidth=.8;for(let j=0;j<2;j++){x.beginPath();for(let i=0;i<=30;i++){const u=i/30,px=cx+(u-.5)*W*.8,py=cy+Math.sin(u*5+t*(1.2+j*.5)+j*2)*H*.08+(j-.5)*H*.08;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.globalAlpha=1};
 AIBG=requestAnimationFrame(f)}
 function aiBgStop(){if(AIBG){cancelAnimationFrame(AIBG);AIBG=null}}
