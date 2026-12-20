@@ -577,6 +577,17 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 .atab .aitab i{filter:none;opacity:1}
 .orb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.orb.say .core{animation:aipul 1.2s ease-in-out infinite}.orbw:has(.orb.say) .glow{opacity:.9;animation-duration:2.4s}
 .aispk{display:inline-flex;margin-top:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:700 12.5px "Sofia Sans",sans-serif;cursor:pointer}
+#aibg{position:absolute;left:-10%;top:-4%;width:120%;height:108%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;filter:blur(22px) saturate(1.2)}
+#app.aimode #aibg{opacity:.95}#app.aimode.aichat #aibg{opacity:.6}#app.aimode>*:not(#aibg){position:relative;z-index:1}#app.aimode{background:#0b0b0d;overflow:hidden}
+#app.aimode .ah{background:rgba(12,12,14,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,255,255,.08)}
+#app.aimode .atab{background:rgba(12,12,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#app.aimode #apv{background:transparent;color:#fff}#app.aimode .agp,#app.aimode .aiwel p,#app.aimode .aist,#app.aimode .aidis{color:rgba(255,255,255,.82)}
+#app.aimode .ag{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#app.aimode .aim.a,#app.aimode .aiq button,#app.aimode .aiclr{background:rgba(14,14,18,.55);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#app.aimode .aim.e{color:rgba(255,255,255,.85)}#app.aimode .aisrc a,#app.aimode .aispk{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+#app.aimode .aibar{background:linear-gradient(to bottom,transparent,rgba(11,11,13,.55) 40%)}
+#app.aimode .ait input{background:rgba(14,14,18,.55);border-color:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}#app.aimode .ait input::placeholder{color:rgba(255,255,255,.6)}
+#app.aimode .aidis a{color:#ffd8dc}#app.aimode .orbw .glow{opacity:.15}
 .atab button[aria-current=page]{color:var(--redt)}.atab button[aria-current=page] i{filter:none;opacity:1}
 .abk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--redt);font:800 15px "Sofia Sans",sans-serif;padding:4px 0 12px;cursor:pointer}
 .ahelp{margin-top:18px;padding:14px;border-radius:14px;border:1px dashed var(--ln);color:var(--mut);font-size:14px;line-height:1.45;text-align:center}
@@ -1990,7 +2001,7 @@ ${p?`<button type="button" data-amij>💎 Mijoz bo‘limi · ${esc(p.rid)}</butt
 <button type="button" data-oferta>📃 Ommaviy oferta</button>
 <b style="margin-top:8px">Til</b><div class="lng">${[['lat','O‘zbekcha'],['ru','Русский']].map(([k,n])=>`<button type="button" class="nt" data-alang="${k}" aria-pressed="${k===L}">${n}</button>`).join('')}</div>
 <button type="button" data-asite>🌐 To‘liq saytni ochish</button></div>`}
-if(aview!=='ai'&&REC)aiRecStop(false);if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
+if(aview!=='ai'&&REC)aiRecStop(false);if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');if(aview==='ai')aiBgStart();else aiBgStop();document.getElementById('app').classList.toggle('aichat',aview==='ai'&&AIH.length>0);const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
 /* ===== AI yurist (ovozli suhbat) ===== */
 let AIH=(()=>{try{const a=JSON.parse(localStorage.getItem('nht-ai')||'[]');return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}})(),aiSt='idle',aiLeft=null,REC=null;
 const L2=(uz,ru)=>lang==='ru'?ru:uz;
@@ -2009,7 +2020,7 @@ function aiHTML(){return`<div class="aiw"><div class="aih"><div><div class="ag">
 <div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="core">${aiIcon()}</span></button></div>
 <form class="ait" id="aitf"><input id="aiti" placeholder="Yoki savolingizni yozing…" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish">➤</button></form>
 <p class="aidis">AI huquqiy ma’lumot beradi, advokat emas. Muhim ishda <a href="https://t.me/tekshiribol_uz" data-ext>yuristga yozing</a>. Pasport, JShShIR, karta raqamini yozmang.</p></div></div>`}
-function aiPaint(note){if(aview!=='ai')return;const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
+function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
 o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
 if(AIH.length)requestAnimationFrame(()=>{const v=$('#apv');v.scrollTop=v.scrollHeight})}
@@ -2019,7 +2030,7 @@ try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:
 const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac.resume()}catch(e){}
 const src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1),buf=[];let n=0;
 REC={st,ac,src,pr,buf,t0:Date.now(),sr:ac.sampleRate};
-pr.onaudioprocess=e=>{if(!REC)return;const d=e.inputBuffer.getChannelData(0);buf.push(new Float32Array(d));n+=d.length;let s=0;for(let i=0;i<d.length;i+=8)s+=d[i]*d[i];const lv=Math.min(1,Math.sqrt(s/(d.length/8))*5);const o=$('#aiorb');if(o)o.style.transform=`scale(${1+lv*.18})`;if(n/ac.sampleRate>=60)aiRecStop(true)};
+pr.onaudioprocess=e=>{if(!REC)return;const d=e.inputBuffer.getChannelData(0);buf.push(new Float32Array(d));n+=d.length;let s=0;for(let i=0;i<d.length;i+=8)s+=d[i]*d[i];const lv=Math.min(1,Math.sqrt(s/(d.length/8))*5);aiLv=lv;const o=$('#aiorb');if(o)o.style.transform=`scale(${1+lv*.18})`;if(n/ac.sampleRate>=60)aiRecStop(true)};
 src.connect(pr);pr.connect(ac.destination);aiSt='rec';hap();aiPaint();if(!aiHeld&&!aiTapMode){aiRecStop(false);aiPaint(L2('Mikrofon tayyor. Endi tugmani bosib turib gapiring.','Микрофон готов. Теперь удерживайте кнопку и говорите.'));return}REC.tick=setInterval(()=>{if(aiSt==='rec'){const s=$('#aist');if(s)s.textContent=aiStatus()}},500)}
 catch(e){REC=null;aiNoMic()}}
 function aiRecStop(send){if(!REC)return;const R=REC;REC=null;clearInterval(R.tick);try{R.pr.onaudioprocess=null;R.pr.disconnect();R.src.disconnect()}catch(e){}R.st.getTracks().forEach(t=>t.stop());try{R.ac.close()}catch(e){}aiSt='idle';
@@ -2048,6 +2059,23 @@ aiHeld=true;aiDown=Date.now();try{o.setPointerCapture(e.pointerId)}catch(x){}aiR
 const aiUp=e=>{if(!aiHeld||aiTapMode)return;aiHeld=false;if(aiSt==='rec'){if(Date.now()-aiDown<400){aiRecStop(false);aiTapMode=true;aiPaint(L2('Endi bosib, gapiring va yana bosing — yoki bosib turib gapiring.','Нажмите, скажите и нажмите снова — или удерживайте.'));return}aiRecStop(true)}};
 document.addEventListener('pointerup',aiUp);document.addEventListener('pointercancel',aiUp);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#aiorb'))e.preventDefault()});
+
+/* AI fon: rangli suyuq "to'lqin" */
+let AIBG=null,aiLv=0,aiLvS=0;
+function aiBgStart(){const app=document.getElementById('app');if(!app)return;let c=document.getElementById('aibg');
+if(!c){c=document.createElement('canvas');c.id='aibg';c.width=90;c.height=160;app.prepend(c)}
+if(AIBG)return;const x=c.getContext('2d');let t=0,last=performance.now();
+const L=[{c:[110,210,50],ox:-.04,oy:-.34,r:.36,p:0,s:.9},{c:[168,32,196],ox:.06,oy:.34,r:.40,p:2.1,s:.7},{c:[255,86,130],ox:-.30,oy:.10,r:.30,p:4.2,s:1.1},{c:[230,40,60],ox:.30,oy:-.02,r:.28,p:1.3,s:.8},{c:[255,196,36],ox:0,oy:0,r:.46,p:3.3,s:1}];
+const f=now=>{AIBG=requestAnimationFrame(f);if(document.hidden)return;let dt=Math.min(.05,(now-last)/1000);last=now;
+const sp=aiSt==='busy'?2.6:aiSt==='rec'?1.6:aiSt==='say'?1.4:.55;t+=dt*sp;
+let tgt=aiSt==='rec'?aiLv:aiSt==='say'?.35+.3*Math.abs(Math.sin(t*5.3))*Math.abs(Math.sin(t*2.1)):aiSt==='busy'?.25+.15*Math.sin(t*3):0;aiLvS+=(tgt-aiLvS)*Math.min(1,dt*8);
+const W=c.width,H=c.height,cx=W/2,cy=H*.47,R=W*.62;x.clearRect(0,0,W,H);
+for(const l of L){const k=1+aiLvS*.45,ccx=cx+(l.ox+.06*Math.sin(t*.7+l.p))*W,ccy=cy+(l.oy+.06*Math.cos(t*.6+l.p))*W,rr=l.r*R*k;
+x.beginPath();for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,w=1+.16*Math.sin(3*a+t*l.s+l.p)+.1*Math.sin(5*a-t*1.3*l.s+l.p*2)+.07*Math.sin(2*a+t*.8);const px=ccx+Math.cos(a)*rr*w,py=ccy+Math.sin(a)*rr*w*1.08;i?x.lineTo(px,py):x.moveTo(px,py)}
+const g=x.createRadialGradient(ccx,ccy,rr*.1,ccx,ccy,rr*1.15);const[r,gg,b]=l.c;g.addColorStop(0,`rgba(${r},${gg},${b},.95)`);g.addColorStop(.6,`rgba(${r},${gg},${b},.75)`);g.addColorStop(1,`rgba(${r},${gg},${b},0)`);x.fillStyle=g;x.fill()}
+x.globalAlpha=.35+aiLvS*.4;x.strokeStyle='rgba(255,255,210,.9)';x.lineWidth=.8;for(let j=0;j<2;j++){x.beginPath();for(let i=0;i<=30;i++){const u=i/30,px=cx+(u-.5)*W*.8,py=cy+Math.sin(u*5+t*(1.2+j*.5)+j*2)*H*.08+(j-.5)*H*.08;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.globalAlpha=1};
+AIBG=requestAnimationFrame(f)}
+function aiBgStop(){if(AIBG){cancelAnimationFrame(AIBG);AIBG=null}}
 async function aiSend(o){if(aiSt==='busy')return;const um={r:'u',t:o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
 try{const r=await post('/api/ai',{initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',audio:o.audio||null},75000);
