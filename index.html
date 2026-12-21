@@ -518,6 +518,7 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 .ah img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)}
 .ah b{display:block;font-size:17px;letter-spacing:.3px}.ah small{color:var(--mut);font-size:13px}
 .ah .sp{flex:1}
+.ah>div:not(.ahl){min-width:0}.ah>div:not(.ahl) b,.ah>div:not(.ahl) small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ahl{display:flex;flex:none;padding:3px;border-radius:12px;border:1px solid var(--ln);background:var(--sf)}.ahl button{border:0;background:none;color:var(--mut);font:700 13px 'Sofia Sans',sans-serif;padding:7px 9px;border-radius:9px;cursor:pointer}.ahl button[aria-pressed=true]{background:var(--red);color:#fff}.athm .ic{width:20px;height:20px}#app.aimode .ahb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}#app.aimode .ah b{color:#fff}#app.aimode .ah small{color:rgba(255,255,255,.65)}#app.aimode .ahl{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}#app.aimode .ahl button{color:rgba(255,255,255,.75)}#app.aimode .ahl button[aria-pressed=true]{color:#fff}
 .ahb{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:18px;display:grid;place-items:center;cursor:pointer}
 #apv{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 28px;overscroll-behavior:contain}
 .ag{font-size:24px;font-weight:800;margin:4px 0 4px;line-height:1.2}.agp{color:var(--mut);margin:0 0 16px;font-size:15.5px;line-height:1.45}
@@ -1885,6 +1886,7 @@ R.render(S,C);if(first){first=false;art.classList.add('on')}}
 requestAnimationFrame(frame)}
 /* sayt sahnasi kirish animatsiyasi tugagach boshlanadi (ikki 3D bir vaqtda ishlab qotirmasin); Telegram ilova ko‘rinishida umuman kerak emas */
 {let done=false;const go=()=>{if(done)return;done=true;if(/[?&]app=1/.test(location.search)||inTG())return;try{scene3d()}catch(e){}};afterIntro(()=>setTimeout(go,120))}
+function ahSync(){const L=lang==='ru'?'ru':'lat';document.querySelectorAll('#app .ahl [data-alang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.alang===L));const t=$('#app .athm');if(t)t.innerHTML=document.documentElement.dataset.theme==='light'?'<svg class="ic"><use href="#i-moon"/></svg>':'<svg class="ic"><use href="#i-sun"/></svg>'}
 function setTheme(t,save){const r=document.documentElement;r.classList.add('tt');r.dataset.theme=t;if(save)try{localStorage.setItem('nht-theme',t)}catch(e){}$('#thm').setAttribute('aria-pressed',t==='light');setTimeout(()=>r.classList.remove('tt'),500)}
 {let saved=null;try{saved=localStorage.getItem('nht-theme')}catch(e){}setTheme(saved||'dark',0)}
 $('#thm').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light',1));
@@ -2100,7 +2102,7 @@ function aiMd(t){const h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let o='',u
 function aiMsg(m){if(m.r==='u')return`<div class="aim u">${m.voice?'<span class="aivo">🎙️</span>':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
 return`<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a">${aiMd(m.t)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}${aiTplBtns(m)}</div></div>`}
 function aiTplBtns(m){const ts=(m.tpl||[]).map(id=>T.find(t=>t.id===id)).filter(Boolean);if(!ts.length&&!m.law)return'';
-return`<div class="aitpl">${ts.map(t=>`<button type="button" data-aitpl="${t.id}"><span>📄 ${esc(t.t)}</span><i>${L2('To‘ldirish','Заполнить')} ›</i></button>`).join('')}${m.law?`<button type="button" class="yur" data-aiyur><span>👨‍⚖️ ${L2('Hujjatni yuristga buyurtma qilish','Заказать документ у юриста')}</span><i>›</i></button>`:''}</div>`}
+return`<div class="aitpl">${ts.map(t=>`<button type="button" data-aitpl="${t.id}"><span>📄 ${esc(t.t)}</span><i>${L2('To‘ldirish','Заполнить')} ›</i></button>`).join('')}${m.law?`<button type="button" class="yur" data-aiyur><span>👨‍⚖️ ${L2('Ishni yuristimizga topshirish','Поручить дело нашему юристу')}</span><i>›</i></button>`:''}</div>`}
 const AIQ=()=>lang==='ru'?[['🚗','Пришёл штраф с радара'],['⏳','Срок обжалования штрафа'],['👶','Как взыскать алименты'],['💼','Незаконно уволили']]:[['🚗','Radar jarima keldi'],['⏳','Shikoyat muddati qancha?'],['👶','Aliment qanday undiriladi?'],['💼','Ishdan noqonuniy bo‘shatishdi']];
 function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'?'<div class="aimr"><img class="aiav" src="lawyer.webp" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>':''):`<div class="aiwel"><p class="aihi">${L2('Salom! 👋 Men <b>AI yuristman</b>.<br>Muammoingizni ayting — qonun nima deyishini va nima qilish kerakligini tushuntiraman.','Здравствуйте! 👋 Я <b>AI-юрист</b>.<br>Расскажите о проблеме — объясню, что говорит закон и что делать.')}</p><div class="aiq">${AIQ().map(([i,q])=>`<button type="button" data-aiq="${esc(q)}"><span class="qi">${i}</span><span>${esc(q)}</span></button>`).join('')}</div></div>`}
 function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);return L2('Tinglayapman… gapirib bo‘lgach qo‘yib yuboring','Слушаю… отпустите, когда закончите')+' · 0:'+String(s).padStart(2,'0')}
@@ -2197,9 +2199,9 @@ function tgBack(){try{const B=Telegram.WebApp.BackButton;(!$('#ed').hidden||avie
 function tgBackClick(){hap();if(mdStack.length){mdClose(mdStack[mdStack.length-1]);tgBack();return}if(!$('#ed').hidden){close();return}aview='home';aRender()}
 if(APPMODE){
 const lg=document.querySelector('#intro .lg img')||document.querySelector('.brand img');
-document.body.insertAdjacentHTML('beforeend',`<div id="app"><header class="ah"><img alt="" src="${lg?lg.src:''}"><div><b>NO haq TO‘LAMA</b><small>Yuridik yordamchi</small></div><span class="sp"></span><button type="button" class="ahb" data-av="me" aria-label="Profil">👤</button></header><main id="apv"></main>
+document.body.insertAdjacentHTML('beforeend',`<div id="app"><header class="ah"><img alt="" src="${lg?lg.src:''}"><div><b>NO haq TO‘LAMA</b><small>Yuridik yordamchi</small></div><span class="sp"></span><div class="lng ahl" role="group" aria-label="Til / Язык"><button type="button" class="nt" data-alang="lat">O‘z</button><button type="button" class="nt" data-alang="ru">Ру</button></div><button type="button" class="ahb athm" data-athm aria-label="Kunduzgi yoki tungi rejim"></button><button type="button" class="ahb" data-av="me" aria-label="Profil">👤</button></header><main id="apv"></main>
 <nav class="atab"><button type="button" data-av="home"><i>🏠</i>Bosh sahifa</button><button type="button" data-av="docs"><i>📄</i>Hujjatlar</button><button type="button" data-av="ai" class="aitab"><i>✨</i>AI yurist</button><button type="button" data-av="lawyer"><i>👨‍⚖️</i>Yurist</button><button type="button" data-av="me"><i>👤</i>Profil</button></nav></div>`);
-document.documentElement.classList.add('tgapp');
+document.documentElement.classList.add('tgapp');ahSync();
 if(hk()==='rasmiy'){aview='docs';asrc='off'}
 $('#app').addEventListener('click',e=>{const of=e.target.closest('[data-aoff]');if(of){hap();oOpen(of.dataset.aoff);return}
 if(e.target.closest('[data-amore]')){hap();olim+=60;$('#alst').innerHTML=oListHTML();tNode($('#alst'));return}
@@ -2211,7 +2213,8 @@ const o=e.target.closest('[data-aopen]');if(o){hap();open(o.dataset.aopen);tgBac
 const c=e.target.closest('[data-acat]');if(c){hap();acat=c.dataset.acat;aq='';aRender();return}
 if(e.target.closest('[data-areg]')){regOpen(false);tgBack();return}
 if(e.target.closest('[data-amij]')){mijOpen();tgBack();return}
-const l=e.target.closest('[data-alang]');if(l){setLang(l.dataset.alang,1);aRender();return}
+const l=e.target.closest('[data-alang]');if(l){setLang(l.dataset.alang,1);aRender();ahSync();return}
+if(e.target.closest('[data-athm]')){hap();setTheme(document.documentElement.dataset.theme==='light'?'dark':'light',1);ahSync();return}
 if(e.target.closest('[data-asite]')){document.documentElement.classList.remove('tgapp');$('#app').hidden=true;try{Telegram.WebApp.BackButton.hide()}catch(e){}}});
 aRender();
 const hookBack=()=>{try{Telegram.WebApp.BackButton.onClick(tgBackClick)}catch(e){}};if(window.Telegram&&Telegram.WebApp)hookBack();else{const s=$('#tgjs');s&&s.addEventListener('load',hookBack)}
