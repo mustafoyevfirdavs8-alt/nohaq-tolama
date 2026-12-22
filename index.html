@@ -665,6 +665,8 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 .airec{display:none;width:100%;gap:10px;margin-top:4px}.airec button{flex:1;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:800 16px "Sofia Sans",sans-serif;cursor:pointer}.airec .s{flex:1.6;background:var(--red);border-color:var(--red)}
 .aiw.isrec .airec{display:flex}.aiw.isrec .orbw{margin:26px 0 24px}.aiw.isrec:not(.aiempty) .orbw{margin:16px 0}#app.aimode .aist,.airec{position:relative;z-index:3}.aiw.isrec .ait{display:none!important}:root[data-theme=light] .airec button:not(.s){background:#fff;border-color:#cfd3d9;color:var(--ink)}
 .aiok .alt{display:block;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--red);background:none;color:var(--ink);font:800 16px "Sofia Sans",sans-serif;cursor:pointer;margin-top:10px}.aiok p.nb{font-size:13.5px;color:var(--mut);margin:6px 0 0;text-align:center}
+.aire{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 15px "Sofia Sans",sans-serif;cursor:pointer}
+:root[data-theme=light] .aitpl button.yur{background:#fff;border:1.5px solid var(--red);color:var(--redt)}
 /* yordam oynasi va raqamlar */
 #app.aimode>.aiok{position:absolute!important;inset:0;z-index:20!important;display:grid;align-items:end;background:rgba(0,0,0,.5)}.aiok>div{background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px max(18px,env(safe-area-inset-bottom));max-height:92%;overflow:auto}
 .aiok h3{margin:0 0 10px;font-size:20px}.aiok p{margin:0 0 12px;font-size:15.5px;line-height:1.5}.aiok .lnk{display:inline;min-height:0;border:0;background:none;padding:0;color:var(--redt);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -2161,8 +2163,9 @@ function aiMods(m){if(!(m.mods&&m.mods.length)&&!(m.bad&&m.bad.length))return'';
 function aiMore(m){if(m.live||m.full||m.r!=='a'||AIH[AIH.length-1]!==m||aiSt==='busy')return'';const ru=m.g==='f';return`<button type="button" class="aimore" data-aimore><b>${ru?'Объяснить подробнее?':'To‘liqroq tushuntiraymi?'}</b><small>${ru?'Пошагово: куда идти, что сказать':'Qadam-baqadam: qayerga borish, nima deyish'}</small></button>`}
 document.addEventListener('toggle',async e=>{const d=e.target;if(!d.matches||!d.matches('details[data-mod]')||!d.open||d.dataset.ok)return;const b=d.querySelector('.mb');try{const j=await fetch('qonun/'+d.dataset.mod+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});d.dataset.ok=1;const long=j.x.length>1500;b.innerHTML=`<p>${esc(long?j.x.slice(0,1500)+'…':j.x).replace(/\n/g,'<br>')}</p><a href="${esc(d.dataset.u)}" data-ext>${L2('lex.uz’da ochish','Открыть на lex.uz')} ↗</a>`}catch(_){b.innerHTML=`<a href="${esc(d.dataset.u)}" data-ext>${L2('lex.uz’da ochish','Открыть на lex.uz')} ↗</a>`}},true);
 document.addEventListener('click',e=>{const c=e.target.closest('[data-aicopy]');if(c){hap();const t=c.closest('.aigap').querySelector('p').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(L2('Nusxalandi','Скопировано'))).catch(()=>toast(L2('Nusxalab bo‘lmadi','Не удалось скопировать')));return}
+if(e.target.closest('[data-aiagain]')){const m=AIH[AIH.length-1];if(m&&m.again){hap();aiUnlock();AIH.pop();const i=AIH.length-1;if(i>=0&&AIH[i].r==='u')AIH.pop();aiSend(m.again)}return}
 if(e.target.closest('[data-aimore]')){hap();aiUnlock();const l=AIH[AIH.length-1],ru=l&&l.g==='f';aiSend({text:ru?'Объясни подробнее по шагам: куда обратиться, что сказать и что делать дальше.':'To‘liqroq tushuntiring: qayerga murojaat qilaman, nima deyman va keyin nima qilaman?',show:ru?'Да, подробнее':'Ha, to‘liqroq tushuntiring',full:1})}});
-function aiMsg(m){if(m.live&&!m.t)return`<div class="aimr"><img class="aiav" src="${avSrc(m.g)}" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>`;if(m.r==='u')return`<div class="aim u">${m.voice?'<span class="aivo">🎙️</span>':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}</div>`;
+function aiMsg(m){if(m.live&&!m.t)return`<div class="aimr"><img class="aiav" src="${avSrc(m.g)}" alt=""><div class="aim a typ"><i></i><i></i><i></i></div></div>`;if(m.r==='u')return`<div class="aim u">${m.voice?'<span class="aivo">🎙️</span>':''}${esc(m.t)}</div>`;if(m.r==='e')return`<div class="aim e">⚠️ ${esc(m.t)}${m.again&&AIH[AIH.length-1]===m?`<br><button type="button" class="aire" data-aiagain>↻ ${L2('Qayta so‘rash','Спросить снова')}</button>`:''}</div>`;
 return`<div class="aimr"><img class="aiav" src="${avSrc(m.g)}" alt=""><div class="aim a">${aiMd(m.t)}${aiMods(m)}${m.src&&m.src.length?`<div class="aisrc">${m.src.map(s=>`<a href="${esc(s.u)}" data-ext>🔗 ${esc(s.t)}</a>`).join('')}</div>`:''}${aiHelp(m)}${aiTplBtns(m)}${aiMore(m)}</div></div>`}
 function aiTplBtns(m){const ts=(m.tpl||[]).map(id=>T.find(t=>t.id===id)).filter(Boolean);if(!ts.length&&!m.law)return'';
 const ru=m.g==='f'||(m.g!=='m'&&lang==='ru'),R2=(a,b)=>ru?b:a;
@@ -2183,7 +2186,8 @@ function aiHTML(){return`<div class="aiw${AIH.length?'':' aiempty'}"><div class=
 function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;const aw=$('.aiw');if(aw)aw.classList.toggle('isrec',aiSt==='rec');c.innerHTML=aiChat();s.textContent=note||aiStatus();
 o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
-if(AIH.length)requestAnimationFrame(()=>{const v=$('#apv');v.scrollTop=v.scrollHeight})}
+const l=AIH[AIH.length-1],key=AIH.length+(l?l.r+(l.live?1:0):'');if(l&&key!==aiKey){aiKey=key;requestAnimationFrame(()=>{const v=$('#apv'),el=c.lastElementChild;if(l.r==='a'&&!l.live&&el)v.scrollTop+=el.getBoundingClientRect().top-v.getBoundingClientRect().top-10;else v.scrollTop=v.scrollHeight})}}
+let aiKey='';
 /* Mikrofon: bir marta bosiladi — yozadi, yana bosiladi — yuboradi.
    Android Telegram har getUserMedia chaqirig‘ida ruxsat oynasini qayta ko‘rsatadi, shuning uchun oqim sahifada turguncha saqlanadi. */
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -2283,7 +2287,9 @@ let AIG=(()=>{for(let i=AIH.length-1;i>=0;i--){const m=AIH[i];if(m.live)delete m
 const avSrc=g=>g==='f'?'lawyer_f.webp':'lawyer.webp';
 function aiGender(g){if(g===AIG)return;AIG=g;const fr=document.querySelector('#aiorb .ofrm'),im=fr&&fr.querySelector('.lawimg');if(!fr||!im)return;
 fr.classList.add('flip');setTimeout(()=>{im.src=avSrc(g);fr.classList.remove('flip');fr.classList.add('flipin');setTimeout(()=>fr.classList.remove('flipin'),320)},260)}
-function aqPush(id){if(AITTS===false)return;AQ.push(API+'/api/ai/say?id='+encodeURIComponent(id));if(AUD.paused&&aiSt!=='say')aqNext()}
+let filOn=0;
+function aqPlay(u,fil){AUD.onended=()=>{filOn=0;if(AQ.length)aqNext()};AUD.onerror=AUD.onended;AUD.src=u;const p=AUD.play();if(p&&p.catch)p.catch(()=>{filOn=0;if(AQ.length)aqNext()})}
+function aqPush(id){if(AITTS===false)return;const u=API+'/api/ai/say?id='+encodeURIComponent(id);AQ.push(u);if(!filOn&&AUD.paused&&aiSt!=='say')aqNext()}
 function aqNext(){const u=AQ.shift();if(!u){if(AQdone){if(aiSt==='say'){aiSt='idle';aiPaint()}}else if(aiSt==='say'){aiSt='busy';aiPaint()}return}
 if(aiSt==='rec')return;aiSt='say';aiPaint();AUD.onended=aqNext;AUD.onerror=aqNext;AUD.src=u;const p=AUD.play();if(p&&p.catch)p.catch(()=>{AQ=[];if(aiSt==='say'){aiSt=AQdone?'idle':'busy';aiPaint(L2('Ovozni yoqish uchun ekranga bir marta bosing.','Нажмите на экран, чтобы включить звук.'))}})}
 function aiLive(m){const els=document.querySelectorAll('#aic .aim.a');const el=els[els.length-1];if(el&&m.live){el.innerHTML=aiMd(m.t||'…');const c=$('#aic');if(c)c.scrollTop=c.scrollHeight}}
@@ -2299,28 +2305,32 @@ const aiDailyN=()=>(cfg&&cfg.aiDaily)||10;
 document.addEventListener('click',e=>{if(e.target.closest('[data-aiinfo]')){hap();aiInfo();return}if(e.target.closest('[data-aino]')||e.target.id==='aiok'){const d=$('#aiok');if(d)d.remove()}});
 const HL={102:['Ichki ishlar organlari','Органы внутренних дел'],112:['Yagona qutqaruv xizmati','Единая служба спасения'],1146:['Xotin-qizlar ishonch telefoni','Телефон доверия для женщин'],1246:['Bolalar ishonch telefoni','Телефон доверия для детей']};
 function aiHelp(m){if(!m.help)return'';const ru=m.g==='f',L=m.help==='bola'?[1246,102,1146]:m.help==='ayol'?[1146,102]:[102,112,1146,1246];return`<div class="aihelp">${L.map(n=>`<a href="tel:${n}"><b>${n}</b><span>${HL[n][ru?1:0]}</span><i>📞</i></a>`).join('')}</div>`}
-async function aiSend(o){if(aiSt==='busy'||aiSt==='say'&&!AQdone)return;try{AUD.pause()}catch(e){}AQ=[];AQdone=false;
-const um={r:'u',t:o.show||o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
+async function aiSend(o){if(aiSt==='busy'||aiSt==='say'&&!AQdone)return;try{AUD.pause()}catch(e){}filOn=0;AQ=[];AQdone=false;
+const um={r:'u',t:o.show||o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio||!!o.voiceQ};if(o.voiceQ)um.q=1;
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
 aiRead='';const usr=USR();const body={initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',tpl:T.map(t=>[t.id,t.t]),stream:true,log:2,full:o.full?1:0,...(usr?{phone:usr.phone,reg:(usr.first+' '+usr.last).trim()}:{})};let pay=JSON.stringify(body),hd={'content-type':'application/json'};if(o.audio){const f=new FormData();f.append('data',pay);f.append('audio',o.audio,'savol');pay=f;hd={}}
-const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);let am=null;
+const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);let am=null,serr=null;
 try{const r=await fetch(API+'/api/ai',{method:'POST',signal:ac.signal,headers:hd,body:pay});
 if(!(r.headers.get('content-type')||'').includes('event-stream')||!r.body){let j={};try{j=await r.json()}catch(e){}if(!j.ok)throw new Error(j.error||'Server javob bermadi');
 if(j.q){um.t=j.q;um.q=1}aiGender(j.lang==='ru'?'f':'m');AIH.push({r:'a',t:j.a,src:j.src||[],tpl:j.tpl||[],law:!!j.law,help:j.help||'',g:j.lang==='ru'?'f':'m'});aiLeft=j.left;AQdone=true;aiSt='idle';aiSave();aiPaint();hap();if(j.say)aqPush(j.say);return}
 const rd=r.body.getReader(),dec=new TextDecoder();let buf='',fin=false;
 while(!fin){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;
 while((n=buf.indexOf('\n\n'))>=0){const line=buf.slice(0,n);buf=buf.slice(n+2);if(!line.startsWith('data:'))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
-if(ev.t==='meta'){const g=ev.lang==='ru'?'f':'m';aiGender(g);if(ev.q){um.t=ev.q;um.q=1}am={r:'a',t:'',src:[],tpl:[],law:false,g,live:true};AIH.push(am);aiPaint()}
+if(ev.t==='meta'){const g=ev.lang==='ru'?'f':'m';aiGender(g);if(ev.q){um.t=ev.q;um.q=1}am={r:'a',t:'',src:[],tpl:[],law:false,g,live:true};AIH.push(am);aiPaint();if(ev.fil>=0&&AUD.paused&&!AQ.length){filOn=1;aqPlay(API+'/api/ai/fil?l='+ev.lang+'&n='+ev.fil,1)}}
 else if(ev.t==='st'){aiRead=ev.s||'';const s=$('#aist');if(s&&aiSt==='busy')s.textContent=aiStatus()}
 else if(ev.t==='d'&&am){am.t+=ev.x;aiLive(am)}
 else if(ev.t==='say')aqPush(ev.id);
 else if(ev.t==='done'){fin=true;if(am){am.t=ev.a;am.src=ev.src||[];am.tpl=ev.tpl||[];am.law=!!ev.law;am.help=ev.help||'';am.mods=ev.mods||[];am.bad=ev.bad||[];am.full=!!ev.full;delete am.live}aiLeft=ev.left}
-else if(ev.t==='err'){fin=true;if(am&&!am.t){AIH.splice(AIH.indexOf(am),1)}else if(am)delete am.live;AIH.push({r:'e',t:ev.error})}}}
-if(am&&am.live){delete am.live;if(!am.t)AIH.splice(AIH.indexOf(am),1)}
+else if(ev.t==='err'){fin=true;serr=ev;if(am&&!am.t){AIH.splice(AIH.indexOf(am),1);am=null}else if(am){delete am.live;am.cut=1}}}}
+if(am&&am.live){delete am.live;if(!am.t){AIH.splice(AIH.indexOf(am),1);am=null}else am.cut=1}
+if(!am){/* javob kelmadi: bir marta o‘zi qayta so‘raydi, bo‘lmasa sababini va tugmani ko‘rsatadi */
+if(!o.again&&(!serr||serr.retry)&&(um.q||o.text)){AIH.splice(AIH.indexOf(um),1);aiSt='idle';clearTimeout(tm);await new Promise(r=>setTimeout(r,700));return aiSend({text:um.q?um.t:o.text,show:um.t,voiceQ:um.voice,full:o.full,again:1})}
+AIH.push({r:'e',t:serr&&serr.error||L2('Javob kelmadi.','Ответ не пришёл.'),again:{text:um.q?um.t:o.text,show:um.t,full:o.full}})}
 AQdone=true;if(aiSt==='busy')aiSt='idle';aiSave();aiPaint();hap();if(AUD.paused&&!AQ.length&&aiSt==='say'){aiSt='idle';aiPaint()}return}
-catch(e){AIH.push({r:'e',t:e.name==='AbortError'?L2('Internet sekin, javob kelmadi. Qayta urinib ko‘ring.','Медленный интернет, ответ не пришёл. Попробуйте ещё раз.'):(e.message==='Failed to fetch'?L2('Internetga ulanib bo‘lmadi. Tarmoqni tekshiring.','Нет подключения к интернету.'):e.message)})}
+catch(e){if(!o.again&&(um.q||o.text)&&/fetch|network|load failed|Server javob/i.test(e.message||'')){if(am&&AIH.includes(am))AIH.splice(AIH.indexOf(am),1);AIH.splice(AIH.indexOf(um),1);aiSt='idle';clearTimeout(tm);await new Promise(r=>setTimeout(r,900));return aiSend({text:um.q?um.t:o.text,show:um.t,voiceQ:um.voice,full:o.full,again:1})}
+AIH.push({again:um.q||o.text?{text:um.q?um.t:o.text,show:um.t,full:o.full}:null,r:'e',t:e.name==='AbortError'?L2('Internet sekin, javob kelmadi. Qayta urinib ko‘ring.','Медленный интернет, ответ не пришёл. Попробуйте ещё раз.'):(e.message==='Failed to fetch'?L2('Internetga ulanib bo‘lmadi. Tarmoqni tekshiring.','Нет подключения к интернету.'):e.message)})}
 finally{clearTimeout(tm)}
-AQdone=true;if(am&&am.live){delete am.live;if(!am.t)AIH.splice(AIH.indexOf(am),1)}aiSt='idle';aiSave();aiPaint();hap()}
+AQdone=true;if(am&&am.live){delete am.live;if(!am.t&&AIH.includes(am))AIH.splice(AIH.indexOf(am),1)}aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
 if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}if(aiSt==='busy')return;if(aiSt==='rec'){aiRecStop(true);return}aiUnlock();aiRecStart();return}
