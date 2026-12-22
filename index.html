@@ -662,6 +662,9 @@ html.tgapp body{overflow:hidden}html.tgapp body>*:not(#app):not(.md):not(.ed):no
 .aimods .mb p{padding:0!important}.aimods summary::after{color:inherit!important}
 /* suhbat boshlangach avatar kichrayadi — javobga joy qoladi */
 .aiw:not(.aiempty) .orbw,.aiw:not(.aiempty) .orb{width:72px;height:72px}.aiw:not(.aiempty) .orb .obadge{width:27px;height:27px;font-size:13px;right:-5px}#app.aimode .aiw:not(.aiempty) .aibar{padding-top:16px;gap:6px}#app.aimode .aiw:not(.aiempty) .aist{font-size:12px;padding:4px 11px}
+.airec{display:none;width:100%;gap:10px;margin-top:4px}.airec button{flex:1;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:800 16px "Sofia Sans",sans-serif;cursor:pointer}.airec .s{flex:1.6;background:var(--red);border-color:var(--red)}
+.aiw.isrec .airec{display:flex}.aiw.isrec .orbw{margin:26px 0 24px}.aiw.isrec:not(.aiempty) .orbw{margin:16px 0}#app.aimode .aist,.airec{position:relative;z-index:3}.aiw.isrec .ait{display:none!important}:root[data-theme=light] .airec button:not(.s){background:#fff;border-color:#cfd3d9;color:var(--ink)}
+.aiok .alt{display:block;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--red);background:none;color:var(--ink);font:800 16px "Sofia Sans",sans-serif;cursor:pointer;margin-top:10px}.aiok p.nb{font-size:13.5px;color:var(--mut);margin:6px 0 0;text-align:center}
 /* yordam oynasi va raqamlar */
 #app.aimode>.aiok{position:absolute!important;inset:0;z-index:20!important;display:grid;align-items:end;background:rgba(0,0,0,.5)}.aiok>div{background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px max(18px,env(safe-area-inset-bottom));max-height:92%;overflow:auto}
 .aiok h3{margin:0 0 10px;font-size:20px}.aiok p{margin:0 0 12px;font-size:15.5px;line-height:1.5}.aiok .lnk{display:inline;min-height:0;border:0;background:none;padding:0;color:var(--redt);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -2146,7 +2149,7 @@ ${u&&!LS.g('nht-phok')&&TW()&&TW().requestContact?`<button type="button" data-ap
 <button type="button" data-oferta>📃 Oferta va maxfiylik siyosati</button>
 <b style="margin-top:8px">Til</b><div class="lng">${[['lat','O‘zbekcha'],['ru','Русский']].map(([k,n])=>`<button type="button" class="nt" data-alang="${k}" aria-pressed="${k===L}">${n}</button>`).join('')}</div>
 <button type="button" data-asite>🌐 To‘liq saytni ochish</button></div>`}
-if(aview!=='ai'&&$('#aiok'))$('#aiok').remove();if(aview!=='ai'&&REC)aiRecStop(false);if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');if(aview==='ai')aiBgStart();else aiBgStop();document.getElementById('app').classList.toggle('aichat',aview==='ai'&&AIH.length>0);const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
+if(aview!=='ai'&&$('#aiok'))$('#aiok').remove();if(aview!=='ai'){if(REC)aiRecStop(false);micFree()}if(aview!=='ai'&&aiSt==='say')aiStopSay();document.getElementById('app').classList.toggle('aimode',aview==='ai');if(aview==='ai')aiBgStart();else aiBgStop();document.getElementById('app').classList.toggle('aichat',aview==='ai'&&AIH.length>0);const pv=$('#apv');pv.scrollTop=aview==='ai'&&AIH.length?pv.scrollHeight:0;tgBack()}
 /* ===== AI yurist (ovozli suhbat) ===== */
 let AIH=(()=>{try{const a=JSON.parse(localStorage.getItem('nht-ai')||'[]');return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}})(),aiSt='idle',aiLeft=null,REC=null;
 const L2=(uz,ru)=>lang==='ru'?ru:uz;
@@ -2169,37 +2172,75 @@ function aiChat(){return AIH.length?AIH.map(aiMsg).join('')+(aiSt==='busy'&&!(AI
 function aiStatus(){if(aiSt==='rec'){const s=Math.floor((Date.now()-REC.t0)/1000);const q=AISEC-s;return q<=10?L2(`Yakunlang: ${Math.max(0,q)} soniya qoldi`,`Завершайте: осталось ${Math.max(0,q)} сек`):L2('Tinglayapman…','Слушаю…')+` · ${mss(s)} / ${mss(AISEC)}`}
 if(aiSt==='busy')return aiRead?L2('O‘qiyapman: ','Читаю: ')+aiRead:L2('Qonun matnini tekshiryapman…','Проверяю текст закона…');
 if(aiSt==='say')return L2('Javobni o‘qiyapman… to‘xtatish uchun bosing','Читаю ответ… нажмите, чтобы остановить');
-return L2('Bosib turing va gapiring · 90 soniyagacha','Удерживайте и говорите · до 90 сек')}
+return L2('Bir marta bosing va gapiring · 90 soniyagacha','Нажмите один раз и говорите · до 90 сек')}
 let aiRead='';
 function aiHTML(){return`<div class="aiw${AIH.length?'':' aiempty'}"><div class="aitop"><div><span class="ailive"><i></i>${L2('Onlayn','Онлайн')}</span><div class="ag">AI yurist</div><p class="agp">${L2('O‘zbekiston qonunchiligi asosida · ovozli','По законам Узбекистана · голосом')}</p></div>${AIH.length?`<button type="button" class="aiclr" data-aiclr>↺ ${L2('Yangi','Новый')}</button>`:''}</div>
 <div class="aic nt" id="aic">${aiChat()}</div>
 <div class="aibar"><div class="aist nt" id="aist">${aiStatus()}</div><div class="orbw"><canvas id="aring" width="220" height="220"></canvas><span class="glow"></span><button class="orb${aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':''}" id="aiorb" type="button" aria-label="Gapirish"><span class="ofrm"><img class="lawimg" src="${avSrc(AIG)}" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lawfb',textContent:'👨‍⚖️'}))"></span><span class="core obadge">${aiIcon()}</span></button></div>
+<div class="airec nt"><button type="button" data-recx>✕ ${L2('Bekor','Отмена')}</button><button type="button" class="s" data-recs>${L2('Yuborish','Отправить')} ↑</button></div>
 <form class="ait" id="aitf"><input id="aiti" placeholder="${L2('Savolingizni yozing…','Напишите вопрос…')}" autocomplete="off" maxlength="2000" enterkeyhint="send"><button type="submit" aria-label="Yuborish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
 <p class="aidis">${L2('AI adashishi mumkin. Suhbat matni saqlanadi.','AI может ошибаться. Текст разговора сохраняется.')} <button type="button" class="lnk" data-aiinfo>${L2('Batafsil','Подробнее')}</button>${aiLeft!=null?L2(` · bugun yana ${aiLeft} ta savol`,` · осталось ${aiLeft}`):''}</p></div></div>`}
-function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;c.innerHTML=aiChat();s.textContent=note||aiStatus();
+function aiPaint(note){if(aview!=='ai')return;document.getElementById('app').classList.toggle('aichat',AIH.length>0&&aiSt==='idle');const c=$('#aic'),s=$('#aist'),o=$('#aiorb'),w=$('.orbw');if(!c)return;const aw=$('.aiw');if(aw)aw.classList.toggle('isrec',aiSt==='rec');c.innerHTML=aiChat();s.textContent=note||aiStatus();
 o.className='orb'+(aiSt==='rec'?' rec':aiSt==='busy'?' busy':aiSt==='say'?' say':'');o.querySelector('.core').textContent=aiIcon();if(w)w.classList.toggle('on',aiSt!=='idle');if(aiSt!=='rec')o.style.transform='';
 const hb=$('.aiclr');if(!hb&&AIH.length||hb&&!AIH.length){aRender();return}
 if(AIH.length)requestAnimationFrame(()=>{const v=$('#apv');v.scrollTop=v.scrollHeight})}
-function aiNoMic(){aiSt='idle';aiPaint(L2('Mikrofonga ruxsat berilmadi — savolni pastga yozing.','Нет доступа к микрофону — напишите вопрос ниже.'));const i=$('#aiti');if(i)i.focus()}
-async function aiRecStart(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){aiNoMic();return}
-try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
-const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac.resume()}catch(e){}
-const src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1),buf=[];let n=0;
-REC={st,ac,src,pr,buf,t0:Date.now(),sr:ac.sampleRate};
-pr.onaudioprocess=e=>{if(!REC)return;const d=e.inputBuffer.getChannelData(0);buf.push(new Float32Array(d));n+=d.length;let s=0;for(let i=0;i<d.length;i+=8)s+=d[i]*d[i];const lv=Math.min(1,Math.sqrt(s/(d.length/8))*5);aiLv=lv;const o=$('#aiorb');if(o)o.style.transform=`scale(${1+lv*.18})`;if(n/ac.sampleRate>=AISEC)aiRecStop(true)};
-src.connect(pr);pr.connect(ac.destination);aiSt='rec';hap();aiPaint();if(!aiHeld&&!aiTapMode){aiRecStop(false);aiPaint(L2('Mikrofon tayyor. Endi tugmani bosib turib gapiring.','Микрофон готов. Теперь удерживайте кнопку и говорите.'));return}REC.tick=setInterval(()=>{if(aiSt==='rec'){const s=$('#aist');if(s)s.textContent=aiStatus()}},500)}
-catch(e){REC=null;aiNoMic()}}
-function aiRecStop(send){if(!REC)return;const R=REC;REC=null;clearInterval(R.tick);try{R.pr.onaudioprocess=null;R.pr.disconnect();R.src.disconnect()}catch(e){}R.st.getTracks().forEach(t=>t.stop());try{R.ac.close()}catch(e){}aiSt='idle';
-if(!send){aiPaint();return}
-if((Date.now()-R.t0)/1000<1){aiPaint(L2('Juda qisqa. Bosing, gapiring, keyin yana bosing.','Слишком коротко. Нажмите, скажите, затем нажмите снова.'));return}
-aiSend({audio:toWav(R.buf,R.sr,16000)})}
+/* Mikrofon: bir marta bosiladi — yozadi, yana bosiladi — yuboradi.
+   Android Telegram har getUserMedia chaqirig‘ida ruxsat oynasini qayta ko‘rsatadi, shuning uchun oqim sahifada turguncha saqlanadi. */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let MIC=null,ACX=null,micWait=false;
+const micFree=()=>{if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null}};
+function aiNoMic(err){const n=err&&err.name||'yo‘q';REC=null;aiSt='idle';aiPaint(L2('Mikrofon ochilmadi','Микрофон не открылся'));micHelp(n);
+try{const w=TW()||{};post('/api/event',{type:'mic',name:n+' · '+(w.platform||'web')+' '+(w.version||'')+' · '+(isIOS?'iOS':/Android/.test(navigator.userAgent)?'Android':'boshqa'),initData:initData()}).catch(()=>{})}catch(e){}}
+function micHelp(n){if($('#aiok'))return;const busy=/NotReadable|Abort/.test(n),and=/Android/.test(navigator.userAgent);
+const how=busy?L2('Mikrofonni boshqa ilova band qilgan. Qo‘ng‘iroq yoki yozib olish ilovasini yopib, qayta urinib ko‘ring.','Микрофон занят другим приложением. Закройте звонок или диктофон и попробуйте снова.')
+:isIOS?L2('iPhone: Sozlamalar → Telegram → Mikrofon’ni yoqing, keyin ilovani qayta oching.','iPhone: Настройки → Telegram → включите «Микрофон» и откройте приложение заново.')
+:and?L2('Android: Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Mikrofon → «Ruxsat berish». Keyin ilovani qayta oching.','Android: Настройки → Приложения → Telegram → Разрешения → Микрофон → «Разрешить». Затем откройте приложение заново.')
+:L2('Brauzer yoki Telegram sozlamalarida mikrofonga ruxsat bering.','Разрешите доступ к микрофону в настройках браузера или Telegram.');
+document.getElementById('app').insertAdjacentHTML('beforeend',`<div class="aiok nt" id="aiok" role="dialog" aria-modal="true" aria-labelledby="aiokh"><div><h3 id="aiokh">${L2('Mikrofon ochilmadi','Микрофон не открылся')}</h3><p>${how}</p>
+<button type="button" class="yes" data-micre>${L2('Qayta urinish','Попробовать снова')}</button>
+${TW()&&TW().initData?`<button type="button" class="alt" data-micbot>🎙 ${L2('Botga ovozli xabar yuborish','Отправить голосовое боту')}</button><p class="nb">${L2('Chatda Telegram’ning o‘z mikrofonini bosing — AI yurist o‘sha yerda javob beradi.','Нажмите обычный микрофон Telegram в чате — AI-юрист ответит там же.')}</p>`:''}
+<button type="button" class="no" data-aino data-mictx>${L2('Yozib so‘rayman','Напишу текстом')}</button></div></div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-micre]')){const d=$('#aiok');if(d)d.remove();aiUnlock();aiRecStart();return}
+if(e.target.closest('[data-micbot]')){hap();try{TW().close()}catch(_){}return}
+if(e.target.closest('[data-mictx]')){setTimeout(()=>{const i=$('#aiti');if(i)i.focus()},50);return}
+if(e.target.closest('[data-recx]')){hap();aiRecStop(false);return}
+if(e.target.closest('[data-recs]')){hap();aiRecStop(true)}});
+async function aiRecStart(){if(REC||micWait)return;const AC=window.AudioContext||window.webkitAudioContext;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){aiNoMic({name:'NotSupported'});return}
+/* AudioContext bosish paytining o‘zida ochiladi — iPhone’da kech ochilsa ovoz yozilmaydi */
+try{if(!ACX||ACX.state==='closed')ACX=new AC();ACX.resume()}catch(e){}
+micWait=true;aiPaint(L2('Mikrofonga ruxsat bering…','Разрешите доступ к микрофону…'));
+try{if(!MIC||!MIC.getAudioTracks().some(t=>t.readyState==='live')){micFree();try{MIC=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(/Overconstrained|TypeError/.test(e.name))MIC=await navigator.mediaDevices.getUserMedia({audio:true});else throw e}}
+MIC.getAudioTracks().forEach(t=>t.enabled=true);
+if(aview!=='ai'){micFree();return}
+try{if(ACX.state!=='running')await Promise.race([ACX.resume(),new Promise(r=>setTimeout(r,800))])}catch(e){}
+const R={t0:Date.now(),buf:[],n:0,pk:0,parts:[],mr:null,sr:ACX?ACX.sampleRate:48000};REC=R;
+try{if(window.MediaRecorder){const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));const mr=new MediaRecorder(MIC,mt?{mimeType:mt,audioBitsPerSecond:48000}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)R.parts.push(e.data)};mr.start(1000);R.mr=mr}}catch(e){R.mr=null}
+try{R.src=ACX.createMediaStreamSource(MIC);R.pr=ACX.createScriptProcessor(4096,1,1);
+R.pr.onaudioprocess=e=>{if(REC!==R)return;const d=e.inputBuffer.getChannelData(0);R.buf.push(new Float32Array(d));R.n+=d.length;let q=0;for(let i=0;i<d.length;i+=8)q+=d[i]*d[i];const rm=Math.sqrt(q/(d.length/8)),lv=Math.min(1,rm*5);if(rm>R.pk)R.pk=rm;aiLv=lv;const o=$('#aiorb');if(o)o.style.transform=`scale(${1+lv*.18})`};
+R.src.connect(R.pr);R.pr.connect(ACX.destination)}catch(e){}
+if(!R.mr&&!R.pr)throw Object.assign(new Error(),{name:'NoRecorder'});
+aiSt='rec';hap();aiPaint();
+R.tick=setInterval(()=>{if(REC!==R)return;const t=(Date.now()-R.t0)/1000;if(t>=AISEC){aiRecStop(true);return}const s=$('#aist');if(s)s.textContent=t>4&&R.n&&R.pk<.004?L2('Ovozingiz eshitilmayapti — yaqinroq gapiring','Вас не слышно — говорите ближе'):aiStatus()},300)}
+catch(e){micFree();aiNoMic(e)}finally{micWait=false}}
+async function aiRecStop(send){const R=REC;if(!R)return;REC=null;clearInterval(R.tick);const sec=(Date.now()-R.t0)/1000;aiLv=0;
+try{if(R.pr){R.pr.onaudioprocess=null;R.pr.disconnect()}if(R.src)R.src.disconnect()}catch(e){}
+if(R.mr&&R.mr.state!=='inactive')await new Promise(r=>{const k=setTimeout(r,1500);R.mr.onstop=()=>{clearTimeout(k);r()};try{R.mr.stop()}catch(e){r()}});
+/* iPhone’da mikrofon ochiq tursa javob ovozi pasayadi — darhol yopamiz; Android’da ruxsat oynasi qaytmasligi uchun jim holda saqlaymiz */
+if(isIOS||aview!=='ai')micFree();else if(MIC)MIC.getAudioTracks().forEach(t=>t.enabled=false);
+aiSt='idle';if(!send){aiPaint();return}
+if(sec<1){aiPaint(L2('Juda qisqa. Bosing, gapiring, keyin «Yuborish»ni bosing.','Слишком коротко. Нажмите, скажите и нажмите «Отправить».'));return}
+if(R.n>R.sr&&R.pk<.0015){aiPaint(L2('Ovoz yozilmadi. Qayta urinib ko‘ring.','Звук не записался. Попробуйте ещё раз.'));micFree();micHelp('Silent');return}
+const b=R.parts.length?new Blob(R.parts,{type:(R.mr.mimeType||'audio/webm').split(';')[0]}):null;
+aiSend({audio:b&&b.size>1500?b:toWav(R.buf,R.sr,16000)})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(REC)aiRecStop(false);micFree()}});
 function toWav(ch,sr,to){let len=0;for(const c of ch)len+=c.length;const all=new Float32Array(len);let o=0;for(const c of ch){all.set(c,o);o+=c.length}
 const k=sr/to,N=Math.floor(len/k),pcm=new Int16Array(N);for(let i=0;i<N;i++){const a=Math.floor(i*k),b=Math.min(len,Math.max(a+1,Math.floor((i+1)*k)));let s=0;for(let j=a;j<b;j++)s+=all[j];let v=s/(b-a);v=v>1?1:v<-1?-1:v;pcm[i]=v<0?v*32768:v*32767}
 const bf=new ArrayBuffer(44+N*2),dv=new DataView(bf),W=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
 W(0,'RIFF');dv.setUint32(4,36+N*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,to,true);dv.setUint32(28,to*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,N*2,true);new Int16Array(bf,44).set(pcm);
 return new Blob([bf],{type:'audio/wav'})}
 
-const AISEC=90,mss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');let AITTS=true,aiTapMode=false,aiHeld=false,aiDown=0;const AUD=new Audio();AUD.playsInline=true;let aiAudUrl=null;
+const AISEC=90,mss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');let AITTS=true,aiAudK=0;const AUD=new Audio();AUD.playsInline=true;let aiAudUrl=null;
 const aiIcon=()=>aiSt==='busy'?'⏳':aiSt==='rec'?'🎤':aiSt==='say'?'🔊':'🎙️';
 function aiUnlock(){try{AUD.muted=true;AUD.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
 function aiStopSay(){try{AUD.pause()}catch(e){}if(aiSt==='say'){aiSt='idle';aiPaint()}}
@@ -2212,11 +2253,6 @@ if(!r.ok||!(r.headers.get('content-type')||'').includes('audio')){let j={};try{j
 const b=await r.blob();if(aiAudUrl)URL.revokeObjectURL(aiAudUrl);aiAudUrl=URL.createObjectURL(b);AUD.src=aiAudUrl;AUD.onended=()=>{if(aiSt==='say'){aiSt='idle';aiPaint()}};
 if(aiSt!=='say')return;aiPaint();await AUD.play()}catch(e){aiSt='idle';aiPaint(manual?L2('Ovozli javobni ochib bo‘lmadi.','Не удалось воспроизвести ответ.'):null)}}
 function aiRender2(){if(aview==='ai')aRender()}
-document.addEventListener('pointerdown',e=>{const o=e.target.closest&&e.target.closest('#aiorb');if(!o)return;e.preventDefault();if(aiSt==='busy')return;if(aiSt==='say'){return}
-aiUnlock();if(aiTapMode){if(aiSt==='rec')aiRecStop(true);else{aiHeld=true;aiRecStart()}return}
-aiHeld=true;aiDown=Date.now();try{o.setPointerCapture(e.pointerId)}catch(x){}aiRecStart()});
-const aiUp=e=>{if(!aiHeld||aiTapMode)return;aiHeld=false;if(aiSt==='rec'){if(Date.now()-aiDown<400){aiRecStop(false);aiTapMode=true;aiPaint(L2('Endi bosib, gapiring va yana bosing — yoki bosib turib gapiring.','Нажмите, скажите и нажмите снова — или удерживайте.'));return}aiRecStop(true)}};
-document.addEventListener('pointerup',aiUp);document.addEventListener('pointercancel',aiUp);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#aiorb'))e.preventDefault()});
 
 /* AI fon: rangli suyuq "to'lqin" */
@@ -2255,7 +2291,7 @@ function aiLive(m){const els=document.querySelectorAll('#aic .aim.a');const el=e
 function aiInfo(){if($('#aiok'))return;document.getElementById('app').insertAdjacentHTML('beforeend',`<div class="aiok nt" id="aiok" role="dialog" aria-modal="true" aria-labelledby="aiokh"><div><h3 id="aiokh">${L2('AI yurist qanday ishlaydi','Как работает AI-юрист')}</h3><ul>
 <li>${L2('Javob lex.uz’dagi amaldagi kodeks va qonunlar matniga tayanadi. Har javob ostida moddasi bor: bosib, matnini o‘qing.','Ответ опирается на действующие кодексы и законы с lex.uz. Под каждым ответом есть статья: нажмите и прочитайте текст.')}</li>
 <li>${L2('AI adashishi mumkin. Javob maslahat, yakuniy qarorni siz qabul qilasiz. Muhim ishda yurist bilan gaplashing.','AI может ошибаться. Ответ носит справочный характер, решение принимаете вы. В важном деле посоветуйтесь с юристом.')}</li>
-<li>${L2('Ovozli savol 90 soniyagacha, kuniga '+aiDailyN()+' ta savol. «To‘liqroq» ham bitta savol hisoblanadi.','Голосовой вопрос до 90 секунд, '+aiDailyN()+' вопросов в день. «Подробнее» тоже считается вопросом.')}</li>
+<li>${L2('Tugmani bir marta bosib gapiring, bo‘lgach «Yuborish»ni bosing. Ovozli savol 90 soniyagacha, kuniga '+aiDailyN()+' ta savol. «To‘liqroq» ham bitta savol hisoblanadi.','Нажмите кнопку один раз, говорите и нажмите «Отправить». Голосовой вопрос до 90 секунд, '+aiDailyN()+' вопросов в день. «Подробнее» тоже считается вопросом.')}</li>
 <li>${L2('Suhbat matni sifat va xavfsizlik uchun Telegram profilingiz bilan birga saqlanadi. Ovoz yozuvi saqlanmaydi.','Текст разговора сохраняется вместе с вашим профилем Telegram для контроля качества и безопасности. Аудиозапись не хранится.')} <button type="button" class="lnk" data-oferta>${L2('Maxfiylik siyosati','Политика конфиденциальности')}</button></li>
 <li>${L2('Xavf bo‘lsa, kutmang','Если есть опасность, не ждите')}: <a href="tel:102">102</a>, ${L2('ayollar','женщины')} <a href="tel:1146">1146</a>, ${L2('bolalar','дети')} <a href="tel:1246">1246</a>.</li></ul>
 <button type="button" class="yes" data-aino>${L2('Tushunarli','Понятно')}</button></div></div>`)}
@@ -2266,7 +2302,7 @@ function aiHelp(m){if(!m.help)return'';const ru=m.g==='f',L=m.help==='bola'?[124
 async function aiSend(o){if(aiSt==='busy'||aiSt==='say'&&!AQdone)return;try{AUD.pause()}catch(e){}AQ=[];AQdone=false;
 const um={r:'u',t:o.show||o.text||L2('Ovozli xabar','Голосовое сообщение'),voice:!!o.audio};
 const hist=AIH.filter(m=>m.r!=='e'&&!(m.voice&&!m.q)).slice(-8).map(m=>({r:m.r,t:m.t}));AIH.push(um);aiSt='busy';aiPaint();
-aiRead='';const usr=USR();const body={initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',tpl:T.map(t=>[t.id,t.t]),stream:true,log:2,full:o.full?1:0,...(usr?{phone:usr.phone,reg:(usr.first+' '+usr.last).trim()}:{})};let pay=JSON.stringify(body),hd={'content-type':'application/json'};if(o.audio){const f=new FormData();f.append('data',pay);f.append('audio',o.audio,'savol.wav');pay=f;hd={}}
+aiRead='';const usr=USR();const body={initData:initData(),lang:lang==='ru'?'ru':'uz',history:hist,text:o.text||'',tpl:T.map(t=>[t.id,t.t]),stream:true,log:2,full:o.full?1:0,...(usr?{phone:usr.phone,reg:(usr.first+' '+usr.last).trim()}:{})};let pay=JSON.stringify(body),hd={'content-type':'application/json'};if(o.audio){const f=new FormData();f.append('data',pay);f.append('audio',o.audio,'savol');pay=f;hd={}}
 const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);let am=null;
 try{const r=await fetch(API+'/api/ai',{method:'POST',signal:ac.signal,headers:hd,body:pay});
 if(!(r.headers.get('content-type')||'').includes('event-stream')||!r.body){let j={};try{j=await r.json()}catch(e){}if(!j.ok)throw new Error(j.error||'Server javob bermadi');
@@ -2287,7 +2323,7 @@ finally{clearTimeout(tm)}
 AQdone=true;if(am&&am.live){delete am.live;if(!am.t)AIH.splice(AIH.indexOf(am),1)}aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
-if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}return}
+if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}if(aiSt==='busy')return;if(aiSt==='rec'){aiRecStop(true);return}aiUnlock();aiRecStart();return}
 const sp=e.target.closest('[data-aispk]');if(sp){const m=AIH[+sp.dataset.aispk];if(m)aiSay(m.t,true);return}
 const tb=e.target.closest('[data-aitpl]');if(tb){hap();try{aiStopSay()}catch(_){}open(tb.dataset.aitpl);tgBack();return}
 if(e.target.closest('[data-aiyur]')){hap();try{aiStopSay()}catch(_){}const y=document.querySelector('#app [data-av="lawyer"]');y&&y.click();return}
