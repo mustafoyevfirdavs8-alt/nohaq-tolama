@@ -71,7 +71,7 @@ def parse(h,mode):
                 if m: cur={'n':m[1]+('-'+m[2] if m[2] else ''),'t':show(m[3])[:90],'a':i,'x':[]}; arts.append(cur)
             if cur is not None: cur['x'].append(show(t))
     return arts
-os.makedirs('qonun',exist_ok=True); man={}; today=datetime.date.today().isoformat(); bad=[]
+import shutil; shutil.rmtree('qonun',ignore_errors=True); os.makedirs('qonun'); open('.nojekyll','w').close(); man={}; today=datetime.date.today().isoformat(); bad=[]
 for k,(uz,ru,nu,nr) in D.items():
     rec={'uz':nu,'ru':nr,'sana':today}
     for lg,i in(('uz',uz),('ru',ru)):
@@ -84,14 +84,14 @@ for k,(uz,ru,nu,nr) in D.items():
         p=f'qonun/{k}/{lg}'; os.makedirs(p,exist_ok=True); seen={}; idx=[]
         for a in arts:
             n=a['n']
-            if k=='yhq' and n in seen: continue      # ilovadagi takror raqamlar
+            if k=='yhq' and (n in seen or a['n'] in ('1','2','3','4','5')): continue
             if n in seen: n=n+'_'+str(seen[a['n']]); 
             seen[a['n']]=seen.get(a['n'],1)+1
             x='\n'.join(a['x'])
             json.dump({'n':n,'t':a['t'],'a':a['a'],'x':x[:9000]},open(f'{p}/{n}.json','w'),ensure_ascii=False,separators=(',',':'))
             idx.append([n,a['t'][:140],a['a']])
-        json.dump(idx,open(f'{p}/_.json','w'),ensure_ascii=False,separators=(',',':'))
+        json.dump(idx,open(f'{p}/idx.json','w'),ensure_ascii=False,separators=(',',':'))
         rec[lg+'_id']=i; rec[lg+'_n']=len(idx)
     man[k]=rec
-json.dump(man,open('qonun/_.json','w'),ensure_ascii=False,indent=1)
+json.dump(man,open('qonun/man.json','w'),ensure_ascii=False,indent=1)
 print('Xato:',bad); sys.exit(1 if len(bad)>6 else 0)
