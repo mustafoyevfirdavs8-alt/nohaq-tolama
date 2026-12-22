@@ -1969,7 +1969,7 @@ function dlSet(id,oid,sig){const m=LS.g(DLK)||{};m[id]={oid,sig,at:Date.now()};L
 function docReady(){const miss=cur.f.filter(k=>k[0]!=='#'&&!F[k].opt&&!(vals[k]||'').trim());if(!miss.length)return true;
 setTab('f');const i=(cur.secs||[]).findIndex(x=>x.k.includes(miss[0]));if(i>=0)gotab(i);toast('Avval barcha maydonlarni to‘ldiring: '+lab(miss[0]));return false}
 function gate(fn){if(!cur)return;if(dlOK(cur.id)){fn();return}if(!docReady())return;dpayOpen()}
-function dpPrice(){const P=(cfg&&cfg.prices)||{},v=Number(P.doc),ok=!!(cfg&&cfg.click&&v);
+function dpPrice(){const P=(cfg&&cfg.prices)||{},v=Number((P.docs||{})[cur&&cur.id]||P.doc),ok=!!(cfg&&cfg.click&&v);
 $('#dps').textContent=v?v.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' so‘m':'—';$('#dpclick').disabled=!ok;
 $('#dpnote').textContent=ok?'Click ilovasi ochiladi. To‘lovni tugatib, shu yerga qayting — hujjat o‘zi ochiladi.':cfg?'Onlayn to‘lov tez orada ishga tushadi. Hozircha hujjatni yuristimiz orqali oling — pastdagi havolani bosing.':'Narxni yuklab bo‘lmadi. Internetni tekshirib, oynani qayta oching.'}
 function dpMsg(t,bad){const m=$('#dpmsg');m.hidden=false;m.classList.toggle('bad',!!bad);m.textContent=t}
