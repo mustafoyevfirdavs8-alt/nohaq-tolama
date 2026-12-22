@@ -39,15 +39,15 @@ def txt(e):
         t=(s.text_content() or '').strip()
         if t.isdigit():
             for c in list(s): s.remove(c)
-            s.text='\u0001'+t+'\u0002'
+            s.text='\ue001'+t+'\ue002'
     return re.sub(r'\s+',' ',e.text_content().replace('\xa0',' ')).strip()
-def show(t): return re.sub('\u0001(\\d+)\u0002',lambda m:m[1].translate(SUP),t)
+def show(t): return re.sub('\ue001(\\d+)\ue002',lambda m:m[1].translate(SUP),t)
 def body(el):
     for d in el.iter('div'):
         i=d.get('id') or ''
         if re.fullmatch(r'-?\d+',i): return d,i
     return None,None
-HEAD=re.compile('^(?:Статья\\s+)?(\\d+)(?:\u0001(\\d+)\u0002|[-–](\\d+)(?=[-–]?\\s*(?:modda|модда|\\.)))?\\s*(?:[-–]\\s*(?:modda|модда))?\\s*\\.?\\s*(.*)$',re.I)
+HEAD=re.compile('^(?:Статья\\s+)?(\\d+)(?:\ue001(\\d+)\ue002|[-–](\\d+)(?=[-–]?\\s*(?:modda|модда|\\.)))?\\s*(?:[-–]\\s*(?:modda|модда))?\\s*\\.?\\s*(.*)$',re.I)
 SKIP=re.compile('COMMENT|CHANGES|INDEXES|BY_DEFAULT|PUBLICATION|SIGNATURE|FOOTNOTE|OFFICIAL')
 def parse(h,mode):
     doc=html.fromstring(h); arts=[]; cur=None
@@ -67,7 +67,7 @@ def parse(h,mode):
             t=txt(b)
             if not t: continue
             if mode=='band':
-                m=re.match('^(\\d{1,3})(?:\u0001(\\d+)\u0002)?\\.\\s+(.{8,})$',t)
+                m=re.match('^(\\d{1,3})(?:\ue001(\\d+)\ue002)?\\.\\s+(.{8,})$',t)
                 if m: cur={'n':m[1]+('-'+m[2] if m[2] else ''),'t':show(m[3])[:90],'a':i,'x':[]}; arts.append(cur)
             if cur is not None: cur['x'].append(show(t))
     return arts
