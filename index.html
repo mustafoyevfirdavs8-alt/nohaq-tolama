@@ -2195,29 +2195,41 @@ let aiKey='';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let MIC=null,ACX=null,micWait=false;
 const micFree=()=>{if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null}};
-function aiNoMic(err){const n=err&&err.name||'yo‘q';REC=null;aiSt='idle';aiPaint(L2('Mikrofon ochilmadi','Микрофон не открылся'));micHelp(n);
-try{const w=TW()||{};post('/api/event',{type:'mic',name:n+' · '+(w.platform||'web')+' '+(w.version||'')+' · '+(isIOS?'iOS':/Android/.test(navigator.userAgent)?'Android':'boshqa'),initData:initData()}).catch(()=>{})}catch(e){}}
-function micHelp(n){if($('#aiok'))return;const busy=/NotReadable|Abort/.test(n),and=/Android/.test(navigator.userAgent);
+/* Ruxsat bir marta rad etilsa, telefon shu sahifada oynani boshqa ko‘rsatmaydi. Sahifa o‘zi yangilanadi va «Ruxsat berish» tugmasi chiqadi: bosilsa, telefon oynasi yana ochiladi.
+   nht-mic: 1 — yangilanyapti, 2 — yangilandi. Ikkinchi marta ham darhol rad etilsa, sabab telefon sozlamasida. */
+const micSS=v=>{try{if(v===undefined)return sessionStorage.getItem('nht-mic');v?sessionStorage.setItem('nht-mic',v):sessionStorage.removeItem('nht-mic');return true}catch(e){return null}};
+function micReload(){if(!micSS('1'))return false;setTimeout(()=>location.reload(),250);return true}
+function micSheet(h,p,btn,attr,more){if($('#aiok'))$('#aiok').remove();document.getElementById('app').insertAdjacentHTML('beforeend',`<div class="aiok nt" id="aiok" role="dialog" aria-modal="true" aria-labelledby="aiokh"><div><h3 id="aiokh">${h}</h3><p>${p}</p>
+<button type="button" class="yes" ${attr}>${btn}</button>${more||''}
+<button type="button" class="no" data-aino data-mictx>${L2('Yozib so‘rayman','Напишу текстом')}</button></div></div>`)}
+function micAsk(){micSheet(L2('Mikrofonga ruxsat bering','Разрешите микрофон'),L2('Tugmani bosing. Telefon so‘raganda <b>«Ruxsat berish»</b>ni (Разрешить / Allow) tanlang.','Нажмите кнопку. Когда телефон спросит, выберите <b>«Разрешить»</b> (Allow).'),L2('🎙 Ruxsat berish','🎙 Разрешить'),'data-micre')}
+function aiNoMic(err,ms){const n=err&&err.name||'yo‘q',den=/NotAllowed|Security|Permission/.test(n);REC=null;aiSt='idle';
+if(den&&ms<700&&micSS()!=='2'&&micReload())aiPaint(L2('Mikrofon tayyorlanmoqda…','Готовлю микрофон…'));else{aiPaint();if(den&&ms>=700)micAsk();else micHelp(n)}
+try{const w=TW()||{};post('/api/event',{type:'mic',name:n+' '+(ms||0)+'ms · '+(w.platform||'web')+' '+(w.version||'')+' · '+(isIOS?'iOS':/Android/.test(navigator.userAgent)?'Android':'boshqa'),initData:initData()}).catch(()=>{})}catch(e){}}
+function micHelp(n){const busy=/NotReadable|Abort/.test(n),and=/Android/.test(navigator.userAgent);
 const how=busy?L2('Mikrofonni boshqa ilova band qilgan. Qo‘ng‘iroq yoki yozib olish ilovasini yopib, qayta urinib ko‘ring.','Микрофон занят другим приложением. Закройте звонок или диктофон и попробуйте снова.')
 :isIOS?L2('iPhone: Sozlamalar → Telegram → Mikrofon’ni yoqing, keyin ilovani qayta oching.','iPhone: Настройки → Telegram → включите «Микрофон» и откройте приложение заново.')
 :and?L2('Android: Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Mikrofon → «Ruxsat berish». Keyin ilovani qayta oching.','Android: Настройки → Приложения → Telegram → Разрешения → Микрофон → «Разрешить». Затем откройте приложение заново.')
 :L2('Brauzer yoki Telegram sozlamalarida mikrofonga ruxsat bering.','Разрешите доступ к микрофону в настройках браузера или Telegram.');
-document.getElementById('app').insertAdjacentHTML('beforeend',`<div class="aiok nt" id="aiok" role="dialog" aria-modal="true" aria-labelledby="aiokh"><div><h3 id="aiokh">${L2('Mikrofon ochilmadi','Микрофон не открылся')}</h3><p>${how}</p>
-<button type="button" class="yes" data-micre>${L2('Qayta urinish','Попробовать снова')}</button>
-${TW()&&TW().initData?`<button type="button" class="alt" data-micbot>🎙 ${L2('Botga ovozli xabar yuborish','Отправить голосовое боту')}</button><p class="nb">${L2('Chatda Telegram’ning o‘z mikrofonini bosing — AI yurist o‘sha yerda javob beradi.','Нажмите обычный микрофон Telegram в чате — AI-юрист ответит там же.')}</p>`:''}
-<button type="button" class="no" data-aino data-mictx>${L2('Yozib so‘rayman','Напишу текстом')}</button></div></div>`)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-micre]')){const d=$('#aiok');if(d)d.remove();aiUnlock();aiRecStart();return}
+const den=/NotAllowed|Security|Permission/.test(n);
+micSheet(den?L2('Telegram’da mikrofon o‘chiq','В Telegram выключен микрофон'):L2('Mikrofon ochilmadi','Микрофон не открылся'),how,den?L2('Yoqdim, qayta urinish','Включил(а), ещё раз'):L2('Qayta urinish','Попробовать снова'),den?'data-micrl':'data-micre',
+TW()&&TW().initData?`<button type="button" class="alt" data-micbot>🎙 ${L2('Botga ovozli xabar yuborish','Отправить голосовое боту')}</button><p class="nb">${L2('Chatda Telegram’ning o‘z mikrofonini bosing — AI yurist o‘sha yerda javob beradi.','Нажмите обычный микрофон Telegram в чате — AI-юрист ответит там же.')}</p>`:'')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-micre]')){const d=$('#aiok');if(d)d.remove();aiRecStart();aiUnlock();return}
+if(e.target.closest('[data-micrl]')){hap();if(!micReload()){$('#aiok').remove();aiRecStart()}return}
 if(e.target.closest('[data-micbot]')){hap();try{TW().close()}catch(_){}return}
 if(e.target.closest('[data-mictx]')){setTimeout(()=>{const i=$('#aiti');if(i)i.focus()},50);return}
 if(e.target.closest('[data-recx]')){hap();aiRecStop(false);return}
 if(e.target.closest('[data-recs]')){hap();aiRecStop(true)}});
 async function aiRecStart(){if(REC||micWait)return;const AC=window.AudioContext||window.webkitAudioContext;
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){aiNoMic({name:'NotSupported'});return}
+/* Ruxsat bosishning o‘zida, hammadan oldin so‘raladi — aks holda iPhone oynani ko‘rsatmay rad etishi mumkin */
+micWait=true;const t0=Date.now(),live=MIC&&MIC.getAudioTracks().some(t=>t.readyState==='live');let ask=null;
+if(!live){micFree();try{ask=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});ask.catch(()=>{})}catch(e){ask=Promise.reject(e);ask.catch(()=>{})}}
 /* AudioContext bosish paytining o‘zida ochiladi — iPhone’da kech ochilsa ovoz yozilmaydi */
 try{if(!ACX||ACX.state==='closed')ACX=new AC();ACX.resume()}catch(e){}
-micWait=true;aiPaint(L2('Mikrofonga ruxsat bering…','Разрешите доступ к микрофону…'));
-try{if(!MIC||!MIC.getAudioTracks().some(t=>t.readyState==='live')){micFree();try{MIC=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){if(/Overconstrained|TypeError/.test(e.name))MIC=await navigator.mediaDevices.getUserMedia({audio:true});else throw e}}
-MIC.getAudioTracks().forEach(t=>t.enabled=true);
+aiPaint(L2('Mikrofonga ruxsat bering…','Разрешите доступ к микрофону…'));
+try{if(ask){try{MIC=await ask}catch(e){if(/Overconstrained|TypeError/.test(e.name))MIC=await navigator.mediaDevices.getUserMedia({audio:true});else throw e}}
+micSS('');MIC.getAudioTracks().forEach(t=>t.enabled=true);
 if(aview!=='ai'){micFree();return}
 try{if(ACX.state!=='running')await Promise.race([ACX.resume(),new Promise(r=>setTimeout(r,800))])}catch(e){}
 const R={t0:Date.now(),buf:[],n:0,pk:0,parts:[],mr:null,sr:ACX?ACX.sampleRate:48000};REC=R;
@@ -2228,9 +2240,11 @@ R.src.connect(R.pr);R.pr.connect(ACX.destination)}catch(e){}
 if(!R.mr&&!R.pr)throw Object.assign(new Error(),{name:'NoRecorder'});
 aiSt='rec';hap();aiPaint();
 R.tick=setInterval(()=>{if(REC!==R)return;const t=(Date.now()-R.t0)/1000;if(t>=AISEC){aiRecStop(true);return}const s=$('#aist');if(s)s.textContent=t>4&&R.n&&R.pk<.004?L2('Ovozingiz eshitilmayapti — yaqinroq gapiring','Вас не слышно — говорите ближе'):aiStatus()},300)}
-catch(e){micFree();aiNoMic(e)}finally{micWait=false}}
+catch(e){micFree();aiNoMic(e,Date.now()-t0)}finally{micWait=false}}
 async function aiRecStop(send){const R=REC;if(!R)return;REC=null;clearInterval(R.tick);const sec=(Date.now()-R.t0)/1000;aiLv=0;
 try{if(R.pr){R.pr.onaudioprocess=null;R.pr.disconnect()}if(R.src)R.src.disconnect()}catch(e){}
+/* Kontekst ochiq qolsa ayrim telefonlarda javob ovozi sekin va yo‘g‘on eshitiladi — yopamiz, keyingi bosishda yangisi ochiladi */
+if(ACX){const c=ACX;ACX=null;try{const z=c.close();if(z&&z.catch)z.catch(()=>{})}catch(e){}}
 if(R.mr&&R.mr.state!=='inactive')await new Promise(r=>{const k=setTimeout(r,1500);R.mr.onstop=()=>{clearTimeout(k);r()};try{R.mr.stop()}catch(e){r()}});
 /* iPhone’da mikrofon ochiq tursa javob ovozi pasayadi — darhol yopamiz; Android’da ruxsat oynasi qaytmasligi uchun jim holda saqlaymiz */
 if(isIOS||aview!=='ai')micFree();else if(MIC)MIC.getAudioTracks().forEach(t=>t.enabled=false);
@@ -2247,6 +2261,11 @@ W(0,'RIFF');dv.setUint32(4,36+N*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16
 return new Blob([bf],{type:'audio/wav'})}
 
 const AISEC=90,mss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');let AITTS=true,aiAudK=0;const AUD=new Audio();AUD.playsInline=true;let aiAudUrl=null;
+/* Ovoz modeli speed parametrini e’tiborsiz qoldiradi, shuning uchun tezlik shu yerda beriladi; ovoz ohangi o‘zgarmaydi */
+const SAYV=1.35;function sayV(){try{AUD.preservesPitch=AUD.webkitPreservesPitch=AUD.mozPreservesPitch=true;AUD.defaultPlaybackRate=SAYV;if(AUD.playbackRate!==SAYV)AUD.playbackRate=SAYV}catch(e){}}
+sayV();['loadedmetadata','canplay','playing'].forEach(x=>AUD.addEventListener(x,sayV));
+/* iPhone jonli oqimni tezlashtirmaydi — u yerda bo‘lak oldindan yuklab olinadi */
+const sayGet=u=>isIOS?fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>u):u;
 const aiIcon=()=>aiSt==='busy'?'⏳':aiSt==='rec'?'🎤':aiSt==='say'?'🔊':'🎙️';
 function aiUnlock(){try{AUD.muted=true;AUD.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
 function aiStopSay(){try{AUD.pause()}catch(e){}if(aiSt==='say'){aiSt='idle';aiPaint()}}
@@ -2291,9 +2310,9 @@ function aiGender(g){if(g===AIG)return;AIG=g;const fr=document.querySelector('#a
 fr.classList.add('flip');setTimeout(()=>{im.src=avSrc(g);fr.classList.remove('flip');fr.classList.add('flipin');setTimeout(()=>fr.classList.remove('flipin'),320)},260)}
 let filOn=0;
 function aqPlay(u,fil){AUD.onended=()=>{filOn=0;if(AQ.length)aqNext()};AUD.onerror=AUD.onended;AUD.src=u;const p=AUD.play();if(p&&p.catch)p.catch(()=>{filOn=0;if(AQ.length)aqNext()})}
-function aqPush(id){if(AITTS===false)return;const u=API+'/api/ai/say?id='+encodeURIComponent(id);AQ.push(u);if(!filOn&&AUD.paused&&aiSt!=='say')aqNext()}
-function aqNext(){const u=AQ.shift();if(!u){if(AQdone){if(aiSt==='say'){aiSt='idle';aiPaint()}}else if(aiSt==='say'){aiSt='busy';aiPaint()}return}
-if(aiSt==='rec')return;aiSt='say';aiPaint();AUD.onended=aqNext;AUD.onerror=aqNext;AUD.src=u;const p=AUD.play();if(p&&p.catch)p.catch(()=>{AQ=[];if(aiSt==='say'){aiSt=AQdone?'idle':'busy';aiPaint(L2('Ovozni yoqish uchun ekranga bir marta bosing.','Нажмите на экран, чтобы включить звук.'))}})}
+function aqPush(id){if(AITTS===false)return;const u=API+'/api/ai/say?id='+encodeURIComponent(id);AQ.push(sayGet(u));if(!filOn&&AUD.paused&&aiSt!=='say')aqNext()}
+let aqK=0;async function aqNext(){let u=AQ.shift();const k=++aqK;if(!u){if(AQdone){if(aiSt==='say'){aiSt='idle';aiPaint()}}else if(aiSt==='say'){aiSt='busy';aiPaint()}return}
+if(aiSt==='rec')return;aiSt='say';aiPaint();if(u.then){u=await u;if(k!==aqK||aiSt!=='say')return}AUD.onended=aqNext;AUD.onerror=aqNext;AUD.src=u;const p=AUD.play();if(p&&p.catch)p.catch(()=>{AQ=[];if(aiSt==='say'){aiSt=AQdone?'idle':'busy';aiPaint(L2('Ovozni yoqish uchun ekranga bir marta bosing.','Нажмите на экран, чтобы включить звук.'))}})}
 function aiLive(m){const els=document.querySelectorAll('#aic .aim.a');const el=els[els.length-1];if(el&&m.live){el.innerHTML=aiMd(m.t||'…');const c=$('#aic');if(c)c.scrollTop=c.scrollHeight}}
 /* AI yurist haqida — faqat bosilganda ochiladi */
 function aiInfo(){if($('#aiok'))return;document.getElementById('app').insertAdjacentHTML('beforeend',`<div class="aiok nt" id="aiok" role="dialog" aria-modal="true" aria-labelledby="aiokh"><div><h3 id="aiokh">${L2('AI yurist qanday ishlaydi','Как работает AI-юрист')}</h3><ul>
@@ -2335,7 +2354,7 @@ finally{clearTimeout(tm)}
 AQdone=true;if(am&&am.live){delete am.live;if(!am.t&&AIH.includes(am))AIH.splice(AIH.indexOf(am),1)}aiSt='idle';aiSave();aiPaint();hap()}
 document.addEventListener('click',e=>{if(!document.getElementById('app'))return;
 const x=e.target.closest('#app [data-ext]');if(x){e.preventDefault();const h=x.getAttribute('href'),w=TW();if(w&&w.openTelegramLink&&/^https:\/\/t\.me\//.test(h)){w.openTelegramLink(h);return}openExt(h);return}
-if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}if(aiSt==='busy')return;if(aiSt==='rec'){aiRecStop(true);return}aiUnlock();aiRecStart();return}
+if(e.target.closest('#aiorb')){if(aiSt==='say'){aiStopSay();return}if(aiSt==='busy')return;if(aiSt==='rec'){aiRecStop(true);return}aiRecStart();aiUnlock();return}
 const sp=e.target.closest('[data-aispk]');if(sp){const m=AIH[+sp.dataset.aispk];if(m)aiSay(m.t,true);return}
 const tb=e.target.closest('[data-aitpl]');if(tb){hap();try{aiStopSay()}catch(_){}open(tb.dataset.aitpl);tgBack();return}
 if(e.target.closest('[data-aiyur]')){hap();try{aiStopSay()}catch(_){}const y=document.querySelector('#app [data-av="lawyer"]');y&&y.click();return}
@@ -2351,6 +2370,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="app"><header class="ah"><
 <nav class="atab"><button type="button" data-av="home"><i>🏠</i>Bosh sahifa</button><button type="button" data-av="docs"><i>📄</i>Hujjatlar</button><button type="button" data-av="ai" class="aitab"><i>✨</i>AI yurist</button><button type="button" data-av="lawyer"><i>👨‍⚖️</i>Yurist</button><button type="button" data-av="me"><i>👤</i>Profil</button></nav></div>`);
 document.documentElement.classList.add('tgapp');ahSync();
 if(hk()==='rasmiy'){aview='docs';asrc='off'}else if(hk()==='ai')aview='ai';
+if(micSS()==='1'){micSS('2');aview='ai';setTimeout(()=>{if(aview==='ai'&&!$('#aiok'))micAsk()},350)}
 $('#app').addEventListener('click',e=>{const of=e.target.closest('[data-aoff]');if(of){hap();oOpen(of.dataset.aoff);return}
 if(e.target.closest('[data-amore]')){hap();olim+=60;$('#alst').innerHTML=oListHTML();tNode($('#alst'));return}
 const sr=e.target.closest('[data-asrc]');if(sr){hap();asrc=sr.dataset.asrc;if(asrc==='off'&&aq)oq=aq;olim=60;aview='docs';aRender();return}
